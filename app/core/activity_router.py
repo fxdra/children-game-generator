@@ -19,6 +19,17 @@ class ActivityRouter:
         "Aktivitas Dunia Nyata": "_handle_aktivitas_dunia_nyata",
     }
 
+    REJECTED_ACTIVITIES = {
+    "Numerasi": ["Board Game"],
+    "Bahasa": ["Maze"],
+    "Warna": ["Coloring"],
+    "Bentuk": [],
+    "Hewan": ["Maze", "Board Game"],
+    "Motorik": ["Board Game"],
+    "Puzzle": ["Coloring"],
+    "Aktivitas Dunia Nyata": ["Coloring"],
+    }
+
     def __init__(self):
         self.categories = SKILL_MAPPING
 
@@ -27,13 +38,19 @@ class ActivityRouter:
         return list(self.categories.keys())
 
     def get_activities(self, category: str):
-        """Mengembalikan aktivitas berdasarkan kategori."""
+        """Mengembalikan aktivitas yang tidak berstatus Reject."""
         category_data = self.categories.get(category)
 
         if category_data is None:
             return []
 
-        return list(category_data.keys())
+        rejected = self.REJECTED_ACTIVITIES.get(category, [])
+
+        return [
+            activity
+            for activity in category_data.keys()
+            if activity not in rejected
+        ]
 
     def resolve(self, category: str, activity_type: str):
         """
@@ -54,6 +71,15 @@ class ActivityRouter:
             return {
                 "valid": False,
                 "reason": "unknown_activity",
+                "category": category,
+                "activity_type": activity_type,
+                "handler": None,
+            }
+
+        if activity_type in self.REJECTED_ACTIVITIES.get(category, []):
+            return {
+                "valid": False,
+                "reason": "rejected_combination",
                 "category": category,
                 "activity_type": activity_type,
                 "handler": None,

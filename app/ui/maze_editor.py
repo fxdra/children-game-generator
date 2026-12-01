@@ -1417,7 +1417,7 @@ class MazeEditor(QWidget):
                     "Tracing",
                 ),
                 "instruction": self.tracing_instruction_input.text().strip()
-                    or "Telusuri angka mengikuti garis titik-titik.",
+                    or "Tebalkan angka mengikuti garis titik-titik.",
                 "tracing_text": tracing_text,
             }
 

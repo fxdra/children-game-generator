@@ -12,23 +12,6 @@ from app.services.openmoji_asset import OpenMojiAssetService
 
 
 class NumberCardRenderer:
-    """
-    Renderer bersama untuk preview PySide6 dan export PDF berbasis QPainter.
-
-    Struktur data kartu mengikuti NumberCardService:
-        {
-            "number": 1,
-            "word": "satu",
-            "quantity": 1,
-            "columns": 1,
-            "rows": 1,
-            "asset": "apple",  # alias atau nama file SVG OpenMoji
-        }
-
-    Pemanggilan:
-        NumberCardRenderer.draw_page(painter, page_rect, cards)
-    """
-
     CARDS_PER_PAGE = 6
     GRID_COLUMNS = 2
     GRID_ROWS = 3
@@ -58,12 +41,6 @@ class NumberCardRenderer:
         cards: Iterable[dict],
         title: str = DEFAULT_TITLE,
     ) -> None:
-        """
-        Menggambar satu halaman A4 portrait berisi maksimal enam kartu.
-
-        page_rect menggunakan koordinat painter saat ini. Karena itu fungsi
-        ini bisa dipakai pada QWidget preview maupun QPdfWriter.
-        """
         cards = list(cards)
 
         if len(cards) > cls.CARDS_PER_PAGE:
@@ -251,12 +228,6 @@ class NumberCardRenderer:
         asset_name: str,
         columns: int | None = None,
     ) -> None:
-        """
-        Menggambar seluruh objek OpenMoji.
-
-        Baris berisi maksimal 10 objek. Baris terakhir dipusatkan agar
-        susunan tidak selalu menempel ke sisi kiri.
-        """
         quantity = cls._positive_int(quantity)
 
         if quantity > 50:

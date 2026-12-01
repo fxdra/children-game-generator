@@ -45,3 +45,4 @@ output/
 Thumbs.db
 desktop.ini
 data/content_library.json
+dev.py

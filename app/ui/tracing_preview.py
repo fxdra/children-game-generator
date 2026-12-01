@@ -6,7 +6,7 @@ from PySide6.QtGui import (
     QPainterPath,
     QPen,
 )
-from PySide6.QtSvg import QSvgRenderer
+
 from PySide6.QtWidgets import (
     QDialog,
     QFileDialog,
@@ -32,44 +32,6 @@ class TracingCanvas(QWidget):
             QSizePolicy.Policy.Expanding,
             QSizePolicy.Policy.Expanding,
         )
-
-    def _load_image(self):
-        tracing_asset = self.tracing_data.get(
-            "tracing_asset"
-        )
-
-        if not tracing_asset:
-            raise ValueError(
-                "Asset Tracing belum dipilih."
-            )
-
-        image_path = tracing_asset["path"]
-        suffix = image_path.suffix.lower()
-
-        if suffix == ".svg":
-            self.svg_renderer = QSvgRenderer(
-                str(image_path)
-            )
-
-            if not self.svg_renderer.isValid():
-                raise ValueError(
-                    "Gagal membaca gambar SVG."
-                )
-
-        else:
-            reader = QImageReader(
-                str(image_path)
-            )
-            reader.setAutoTransform(True)
-
-            self.image_pixmap = QPixmap.fromImage(
-                reader.read()
-            )
-
-            if self.image_pixmap.isNull():
-                raise ValueError(
-                    "Gagal membaca gambar Tracing."
-                )
 
     def paintEvent(self, event):
         painter = QPainter(self)

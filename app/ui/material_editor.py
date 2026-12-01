@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
     QTextEdit,
 )
 from app.core.skill_mapping import get_weighted_skills
+from app.core.activity_router import ActivityRouter
 
 
 class MaterialEditor(QWidget):
@@ -24,6 +25,7 @@ class MaterialEditor(QWidget):
         super().__init__()
 
         self.setObjectName("materialEditor")
+        self.activity_router = ActivityRouter()
 
         self._setup_ui()
 
@@ -114,18 +116,8 @@ class MaterialEditor(QWidget):
         self.activity_combo = QComboBox()
         self.activity_combo.setObjectName("formCombo")
 
-        # Certificate dihapus karena merupakan reward,
-        # bukan jenis aktivitas yang digenerate.
-        self.activity_combo.addItems([
-            "Worksheet",
-            "Flashcard",
-            "Matching Card",
-            "Maze",
-            "Coloring",
-            "Puzzle",
-            "Board Game",
-            "Quest",
-        ])
+        # Aktivitas diambil berdasarkan kategori terpilih.
+        self._populate_activities()
 
         form_layout.addRow(
             self._create_label("Jenis Aktivitas"),
@@ -146,7 +138,7 @@ class MaterialEditor(QWidget):
         )
 
         self.category_combo.currentTextChanged.connect(
-            self._update_skills
+            self._on_category_changed
         )
 
         self.activity_combo.currentTextChanged.connect(
@@ -203,9 +195,28 @@ class MaterialEditor(QWidget):
         label.setObjectName("formLabel")
         return label
 
+    def _populate_activities(self):
+        category = self.category_combo.currentText()
+
+        self.activity_combo.blockSignals(True)
+        self.activity_combo.clear()
+
+        activities = self.activity_router.get_activities(category)
+        self.activity_combo.addItems(activities)
+
+        self.activity_combo.blockSignals(False)
+
+    def _on_category_changed(self):
+        self._populate_activities()
+        self._update_skills()
+
     def _update_skills(self):
         category = self.category_combo.currentText()
         activity_type = self.activity_combo.currentText()
+
+        if not category or not activity_type:
+            self.skills_display.clear()
+            return
 
         skills = get_weighted_skills(
             category,
@@ -253,6 +264,14 @@ class MaterialEditor(QWidget):
         }
 
         self.setup_completed.emit(material_data)
+
+        if not self.activity_combo.currentText():
+            QMessageBox.warning(
+                self,
+                "Aktivitas Belum Dipilih",
+                "Tidak ada jenis aktivitas yang tersedia untuk kategori ini.",
+            )
+            return
 
     def reset_form(self):
         self.title_input.clear()
