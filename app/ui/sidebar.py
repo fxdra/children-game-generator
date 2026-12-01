@@ -47,6 +47,11 @@ class Sidebar(QFrame):
             "materials",
         )
 
+        self.certificate_button = self._create_nav_button(
+            "Certificate",
+            "certificates",
+        )
+
         self.template_button = self._create_nav_button(
             "Template",
             "templates",
@@ -59,6 +64,7 @@ class Sidebar(QFrame):
 
         layout.addWidget(self.dashboard_button)
         layout.addWidget(self.material_button)
+        layout.addWidget(self.certificate_button)
         layout.addWidget(self.template_button)
         layout.addWidget(self.asset_button)
 

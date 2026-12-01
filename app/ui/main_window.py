@@ -13,6 +13,7 @@ from app.ui.bahasa_matching_card_editor import BahasaMatchingCardEditor
 from app.ui.numerasi_matching_card_editor import NumerasiMatchingCardEditor
 from app.ui.materials import Materials
 from app.ui.sidebar import Sidebar
+from app.ui.certificate_manager import CertificateManager
 from app.ui.worksheet_editor import WorksheetEditor
 from app.ui.worksheet_preview import WorksheetPreviewDialog
 from app.ui.bahasa_matching_card_preview import MatchingCardPreviewDialog
@@ -53,6 +54,7 @@ class MainWindow(QMainWindow):
         # PAGES
         self.dashboard = Dashboard()
         self.materials = Materials()
+        self.certificate_manager = CertificateManager(self.content_service)
         self.material_editor = MaterialEditor()
         self.bahasa_matching_card_editor = BahasaMatchingCardEditor()
         self.numerasi_matching_card_editor = NumerasiMatchingCardEditor()
@@ -61,6 +63,7 @@ class MainWindow(QMainWindow):
         self.maze_editor = MazeEditor()
         self.pages.addWidget(self.dashboard)
         self.pages.addWidget(self.materials)
+        self.pages.addWidget(self.certificate_manager)
         self.pages.addWidget(self.material_editor)
         self.pages.addWidget(self.worksheet_editor)
         self.pages.addWidget(self.bahasa_matching_card_editor)
@@ -123,6 +126,9 @@ class MainWindow(QMainWindow):
             self.pages.setCurrentWidget(self.dashboard)
         elif page_name == "materials":
             self.pages.setCurrentWidget(self.materials)
+        elif page_name == "certificates":
+            self.certificate_manager.refresh_packages()
+            self.pages.setCurrentWidget(self.certificate_manager)
     
     def _open_material_editor(self):
         self.material_editor.reset_form()
@@ -552,6 +558,73 @@ class MainWindow(QMainWindow):
                 border-radius: 8px;
                 padding: 10px;
                 font-size: 14px;
+            }
+
+            /* CERTIFICATE MANAGER */
+            QFrame#certificatePanel {
+                background-color: #FFFFFF;
+                border: 1px solid #E3E7ED;
+                border-radius: 10px;
+            }
+            QListWidget#packageList {
+                background-color: #FFFFFF;
+                border: none;
+                outline: none;
+                color: #172033;
+                font-size: 13px;
+            }
+            QListWidget#packageList::item {
+                padding: 12px 10px;
+                border-radius: 6px;
+            }
+            QListWidget#packageList::item:selected {
+                background-color: #EAF0FF;
+                color: #1F56C5;
+            }
+            QLabel#certificateSectionTitle {
+                color: #172033;
+                font-size: 17px;
+                font-weight: 700;
+            }
+            QLabel#progressValue {
+                color: #172033;
+                font-size: 25px;
+                font-weight: 700;
+            }
+            QProgressBar {
+                background-color: #E9EDF3;
+                border: none;
+                border-radius: 6px;
+                min-height: 12px;
+                max-height: 12px;
+            }
+            QProgressBar::chunk {
+                background-color: #2F6FED;
+                border-radius: 6px;
+            }
+            QFrame#activityProgressRow {
+                background-color: #F8F9FB;
+                border: 1px solid #E8ECF2;
+                border-radius: 8px;
+            }
+            QLabel#activityTitle {
+                color: #172033;
+                font-size: 13px;
+                font-weight: 600;
+            }
+            QTableWidget {
+                background-color: #FFFFFF;
+                color: #172033;
+                gridline-color: #E3E7ED;
+                selection-background-color: #EAF0FF;
+                selection-color: #172033;
+            }
+            QHeaderView::section {
+                background-color: #F5F7FA;
+                color: #4D596B;
+                border: none;
+                padding: 8px;
+                font-weight: 600;
             }
 
             /* WORKSHEET EDITOR */
