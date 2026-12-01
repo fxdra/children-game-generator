@@ -60,7 +60,7 @@ class _PathBuilder:
         return result
 
 
-class MeatFighterMazeRenderer:
+class NumerasiMeatFighterMazeRenderer:
     """Render the Meat Fighter two-layer maze using upstream wall geometry."""
 
     SVG_NS = "http://www.w3.org/2000/svg"

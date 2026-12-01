@@ -20,8 +20,8 @@ from app.ui.bahasa_matching_card_preview import MatchingCardPreviewDialog
 from app.ui.numerasi_matching_card_preview import NumerasiMatchingCardPreviewDialog
 from app.ui.coloring_editor import ColoringEditor
 from app.ui.coloring_preview import ColoringPreviewDialog
-from app.ui.maze_editor import MazeEditor
-from app.ui.maze_preview import MazePreviewDialog
+from app.ui.maze_activity_editor import MazeActivityEditor
+from app.ui.puzzle_maze_preview import PuzzleMazePreviewDialog
 from app.ui.tracing_preview import TracingPreviewDialog
 from app.ui.numerasi_maze_preview import NumerasiMazePreviewDialog
 from app.ui.flashcard_preview import FlashcardPreviewDialog
@@ -60,7 +60,7 @@ class MainWindow(QMainWindow):
         self.numerasi_matching_card_editor = NumerasiMatchingCardEditor()
         self.worksheet_editor = WorksheetEditor()
         self.coloring_editor = ColoringEditor()
-        self.maze_editor = MazeEditor()
+        self.maze_activity_editor = MazeActivityEditor()
         self.pages.addWidget(self.dashboard)
         self.pages.addWidget(self.materials)
         self.pages.addWidget(self.certificate_manager)
@@ -69,7 +69,7 @@ class MainWindow(QMainWindow):
         self.pages.addWidget(self.bahasa_matching_card_editor)
         self.pages.addWidget(self.numerasi_matching_card_editor)
         self.pages.addWidget(self.coloring_editor)
-        self.pages.addWidget(self.maze_editor)
+        self.pages.addWidget(self.maze_activity_editor)
         
         # MAIN LAYOUT
         main_layout.addWidget(self.sidebar)
@@ -113,10 +113,10 @@ class MainWindow(QMainWindow):
         self.worksheet_editor.preview_requested.connect(
             self._worksheet_preview
         )
-        self.maze_editor.back_requested.connect(
+        self.maze_activity_editor.back_requested.connect(
             self._back_to_material_editor
         )
-        self.maze_editor.preview_requested.connect(
+        self.maze_activity_editor.preview_requested.connect(
             self._maze_preview
         )
     
@@ -196,9 +196,9 @@ class MainWindow(QMainWindow):
             route_key.endswith(":Maze / Tracing")
             or route_key.endswith(":Maze")
         ):
-            self.maze_editor.reset_form()
-            self.maze_editor.set_material_data(material_data)
-            self.pages.setCurrentWidget(self.maze_editor)
+            self.maze_activity_editor.reset_form()
+            self.maze_activity_editor.set_material_data(material_data)
+            self.pages.setCurrentWidget(self.maze_activity_editor)
 
         elif route_key == "Numerasi:Flashcard":
             self._number_card_preview()
@@ -285,7 +285,7 @@ class MainWindow(QMainWindow):
                 self,
             )
         else:
-            dialog = MazePreviewDialog(
+            dialog = PuzzleMazePreviewDialog(
                 maze_data,
                 self,
             )
@@ -558,73 +558,6 @@ class MainWindow(QMainWindow):
                 border-radius: 8px;
                 padding: 10px;
                 font-size: 14px;
-            }
-
-            /* CERTIFICATE MANAGER */
-            QFrame#certificatePanel {
-                background-color: #FFFFFF;
-                border: 1px solid #E3E7ED;
-                border-radius: 10px;
-            }
-            QListWidget#packageList {
-                background-color: #FFFFFF;
-                border: none;
-                outline: none;
-                color: #172033;
-                font-size: 13px;
-            }
-            QListWidget#packageList::item {
-                padding: 12px 10px;
-                border-radius: 6px;
-            }
-            QListWidget#packageList::item:selected {
-                background-color: #EAF0FF;
-                color: #1F56C5;
-            }
-            QLabel#certificateSectionTitle {
-                color: #172033;
-                font-size: 17px;
-                font-weight: 700;
-            }
-            QLabel#progressValue {
-                color: #172033;
-                font-size: 25px;
-                font-weight: 700;
-            }
-            QProgressBar {
-                background-color: #E9EDF3;
-                border: none;
-                border-radius: 6px;
-                min-height: 12px;
-                max-height: 12px;
-            }
-            QProgressBar::chunk {
-                background-color: #2F6FED;
-                border-radius: 6px;
-            }
-            QFrame#activityProgressRow {
-                background-color: #F8F9FB;
-                border: 1px solid #E8ECF2;
-                border-radius: 8px;
-            }
-            QLabel#activityTitle {
-                color: #172033;
-                font-size: 13px;
-                font-weight: 600;
-            }
-            QTableWidget {
-                background-color: #FFFFFF;
-                color: #172033;
-                gridline-color: #E3E7ED;
-                selection-background-color: #EAF0FF;
-                selection-color: #172033;
-            }
-            QHeaderView::section {
-                background-color: #F5F7FA;
-                color: #4D596B;
-                border: none;
-                padding: 8px;
-                font-weight: 600;
             }
 
             /* WORKSHEET EDITOR */

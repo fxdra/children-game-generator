@@ -8,11 +8,11 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from app.services.maze_renderer import MazeRenderer
-from app.services.maze_pdf import MazePDF
+from app.services.puzzle_maze_renderer import PuzzleMazeRenderer
+from app.services.puzzle_maze_pdf import PuzzleMazePDF
 
 
-class MazePreviewDialog(QDialog):
+class PuzzleMazePreviewDialog(QDialog):
     """
     Preview Maze sebelum diekspor menjadi PDF.
     """
@@ -109,8 +109,8 @@ class MazePreviewDialog(QDialog):
         """
 
         try:
-            maze_generator = self.maze_data[
-                "maze_generator"
+            puzzle_maze_generator = self.maze_data[
+                "puzzle_maze_generator"
             ]
 
             start_asset = self.maze_data.get(
@@ -121,8 +121,8 @@ class MazePreviewDialog(QDialog):
                 "finish_asset"
             )
 
-            renderer = MazeRenderer(
-                maze_generator,
+            renderer = PuzzleMazeRenderer(
+                puzzle_maze_generator,
                 start_asset=start_asset,
                 finish_asset=finish_asset,
             )
@@ -149,8 +149,8 @@ class MazePreviewDialog(QDialog):
         """
 
         try:
-            maze_generator = self.maze_data[
-                "maze_generator"
+            puzzle_maze_generator = self.maze_data[
+                "puzzle_maze_generator"
             ]
 
             start_asset = self.maze_data.get(
@@ -168,11 +168,11 @@ class MazePreviewDialog(QDialog):
 
             instruction = self.maze_data.get(
                 "instruction",
-                MazePDF.DEFAULT_INSTRUCTION,
+                PuzzleMazePDF.DEFAULT_INSTRUCTION,
             )
 
-            output_path = MazePDF.export(
-                maze_generator=maze_generator,
+            output_path = PuzzleMazePDF.export(
+                puzzle_maze_generator=puzzle_maze_generator,
                 start_asset=start_asset,
                 finish_asset=finish_asset,
                 title=title,

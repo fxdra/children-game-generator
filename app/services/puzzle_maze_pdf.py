@@ -6,12 +6,12 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 from svglib.svglib import svg2rlg
 from reportlab.graphics import renderPDF
-from app.services.maze_renderer import MazeRenderer
-class MazePDF:
+from app.services.puzzle_maze_renderer import PuzzleMazeRenderer
+class PuzzleMazePDF:
     """
     Export Maze GameAnak menjadi PDF A4.
     Tugas class ini:
-    - membuat maze SVG melalui MazeRenderer
+    - membuat maze SVG melalui PuzzleMazeRenderer
     - menempatkan maze ke halaman A4
     - menambahkan judul
     - menambahkan instruksi
@@ -34,7 +34,7 @@ class MazePDF:
     @classmethod
     def export(
         cls,
-        maze_generator,
+        puzzle_maze_generator,
         start_asset: str | None = None,
         finish_asset: str | None = None,
         title: str = DEFAULT_TITLE,
@@ -43,8 +43,8 @@ class MazePDF:
         """
         Export maze menjadi PDF A4.
         Args:
-            maze_generator:
-                Instance MazeGenerator yang sudah di-generate.
+            puzzle_maze_generator:
+                Instance PuzzleMazeGenerator yang sudah di-generate.
             start_asset:
                 Nama asset OpenMoji untuk START.
             finish_asset:
@@ -60,8 +60,8 @@ class MazePDF:
             parents=True,
             exist_ok=True,
         )
-        renderer = MazeRenderer(
-            maze_generator,
+        renderer = PuzzleMazeRenderer(
+            puzzle_maze_generator,
             start_asset=start_asset,
             finish_asset=finish_asset,
         )
@@ -187,7 +187,7 @@ class MazePDF:
         """
         title = title.strip()
         if not title:
-            title = MazePDF.DEFAULT_TITLE
+            title = PuzzleMazePDF.DEFAULT_TITLE
         safe_title = re.sub(
             r'[<>:"/\\|?*]+',
             "-",
@@ -199,7 +199,7 @@ class MazePDF:
             safe_title,
         ).strip()
         if not safe_title:
-            safe_title = MazePDF.DEFAULT_TITLE
+            safe_title = PuzzleMazePDF.DEFAULT_TITLE
         return f"{safe_title}.pdf"
     @classmethod
     def _get_unique_path(

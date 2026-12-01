@@ -13,9 +13,7 @@ from .maze_graph_processor import Maze, MazeOptions
 
 
 class ContentService:
-    """Validates, normalizes, and persists activity-specific content."""
-
-    RUNTIME_ONLY_FIELDS = {"maze_generator"}
+    RUNTIME_ONLY_FIELDS = {"puzzle_maze_generator"}
 
     NODE_DIRECTIONS = (
         "north", "east", "south", "west",

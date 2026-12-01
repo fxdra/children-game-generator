@@ -1,12 +1,5 @@
-"""Aturan kelayakan Certificate GameAnak.
-
-Certificate tersedia jika minimal 6 dari 8 aktivitas dalam satu package
-sudah dikonfirmasi selesai oleh orang tua.
-"""
-
 TOTAL_ACTIVITIES = 8
 CERTIFICATE_MINIMUM = 6
-
 
 def get_certificate_status(confirmed_activity_ids, total_activities=TOTAL_ACTIVITIES):
     """Kembalikan status kelayakan Certificate berdasarkan ID aktivitas unik."""

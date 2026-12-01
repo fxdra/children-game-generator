@@ -8,7 +8,7 @@ from erbsland_maze import (
 )
 
 
-class MazeGenerator:
+class PuzzleMazeGenerator:
     def __init__(
         self,
         width_mm: float = 180.0,

@@ -4,10 +4,10 @@ import random
 from .maze_graph_processor import Maze, MazeOptions, MazeGraphProcessor, Node
 from .maze_braid_engine import MazeBraidEngine
 from .maze_weave_engine import MazeWeaveEngine
-from .meatfighter_maze_solver import solve_maze
+from .numerasi_meatfighter_maze_solver import solve_numerasi_meatfighter_maze
 
 
-class MeatFighterMazeGenerator:
+class NumerasiMeatFighterMazeGenerator:
     def __init__(self, options: MazeOptions | None = None):
         self.options = options or MazeOptions()
         self.rng = random.Random(self.options.seed)
@@ -23,7 +23,7 @@ class MeatFighterMazeGenerator:
         self.weave.add_crosses(maze, self.options.cross_frac, stack)
         regions = self.graph.assign_regions(maze, stack)
         self._create_spanning_tree(maze, stack, regions, self.options.long_passages)
-        solve_maze(maze, self.rng)
+        solve_numerasi_meatfighter_maze(maze, self.rng)
         self.maze = maze
         return maze
 

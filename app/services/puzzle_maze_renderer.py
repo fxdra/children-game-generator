@@ -2,15 +2,15 @@ from pathlib import Path
 
 import xml.etree.ElementTree as ET
 
-from app.services.maze_generator import MazeGenerator
+from app.services.puzzle_maze_generator import PuzzleMazeGenerator
 
 
-class MazeRenderer:
+class PuzzleMazeRenderer:
     """
     Renderer maze untuk GameAnak.
 
     Tugas class ini:
-    - membaca RoomGrid dari MazeGenerator
+    - membaca RoomGrid dari PuzzleMazeGenerator
     - menggambar dinding maze
     - menampilkan START dan FINISH
     - menghasilkan SVG di memory
@@ -31,11 +31,11 @@ class MazeRenderer:
 
     def __init__(
         self,
-        maze_generator: MazeGenerator,
+        puzzle_maze_generator: PuzzleMazeGenerator,
         start_asset: str | None = None,
         finish_asset: str | None = None,
     ):
-        self.maze_generator = maze_generator
+        self.puzzle_maze_generator = puzzle_maze_generator
         self.start_asset = start_asset
         self.finish_asset = finish_asset
 
@@ -54,22 +54,22 @@ class MazeRenderer:
                 }
         """
 
-        generator = self.maze_generator.generator
+        generator = self.puzzle_maze_generator.generator
 
         if generator is None:
             raise RuntimeError(
                 "Maze belum dibuat. "
-                "Panggil maze_generator.generate() terlebih dahulu."
+                "Panggil puzzle_maze_generator.generate() terlebih dahulu."
             )
 
-        room_grid = self.maze_generator.get_room_grid()
+        room_grid = self.puzzle_maze_generator.get_room_grid()
 
         room_count = room_grid.size
 
         columns = room_count.width
         rows = room_count.height
 
-        cell_size = self.maze_generator.side_length_mm
+        cell_size = self.puzzle_maze_generator.side_length_mm
 
         width = columns * cell_size
         height = rows * cell_size
@@ -117,7 +117,7 @@ class MazeRenderer:
         # START
         self._draw_endpoint(
             svg,
-            self.maze_generator.get_start_room(),
+            self.puzzle_maze_generator.get_start_room(),
             self.start_asset,
             columns,
             rows,
@@ -127,7 +127,7 @@ class MazeRenderer:
         # FINISH
         self._draw_endpoint(
             svg,
-            self.maze_generator.get_finish_room(),
+            self.puzzle_maze_generator.get_finish_room(),
             self.finish_asset,
             columns,
             rows,
@@ -144,8 +144,8 @@ class MazeRenderer:
             "svg_data": svg_data,
             "width_mm": width,
             "height_mm": height,
-            "start_location": self.maze_generator.get_start_room().location,
-            "finish_location": self.maze_generator.get_finish_room().location,
+            "start_location": self.puzzle_maze_generator.get_start_room().location,
+            "finish_location": self.puzzle_maze_generator.get_finish_room().location,
         }
 
     def _draw_walls(
@@ -289,8 +289,8 @@ class MazeRenderer:
         width = columns * cell_size
         height = rows * cell_size
 
-        start_room = self.maze_generator.get_start_room()
-        finish_room = self.maze_generator.get_finish_room()
+        start_room = self.puzzle_maze_generator.get_start_room()
+        finish_room = self.puzzle_maze_generator.get_finish_room()
 
         start_x = start_room.location.x * cell_size
         start_y = start_room.location.y * cell_size

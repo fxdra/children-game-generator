@@ -25,8 +25,8 @@ from PySide6.QtWidgets import (
     QScrollArea,
 )
 
-from app.services.maze_generator import MazeGenerator
-from app.services.meatfighter_maze_generator import MeatFighterMazeGenerator
+from app.services.puzzle_maze_generator import PuzzleMazeGenerator
+from app.services.numerasi_meatfighter_maze_generator import NumerasiMeatFighterMazeGenerator
 from app.services.numerasi_maze_generator import NumerasiMazeGenerator
 from app.services.maze_graph_processor import MazeOptions
 
@@ -34,7 +34,7 @@ from app.services.tracing_pdf import TracingPDF
 
 from app.ui.asset_picker import AssetPickerDialog
 
-class MazeEditor(QWidget):
+class MazeActivityEditor(QWidget):
     back_requested = Signal()
     preview_requested = Signal(dict)
     # DEFAULT MAZE
@@ -173,6 +173,14 @@ class MazeEditor(QWidget):
         )
         self.tracing_page = (
             self._create_tracing_page()
+        )
+        self.tracing_asset_container.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Expanding,
+        )
+
+        self.tracing_grid.setAlignment(
+            Qt.AlignmentFlag.AlignTop
         )
         self.activity_stack.addWidget(
             self.maze_page
@@ -526,51 +534,96 @@ class MazeEditor(QWidget):
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(18)
-
+        # MAIN CARD
         card = QFrame()
         card.setObjectName("contentCard")
-
         card_layout = QVBoxLayout(card)
-        card_layout.setContentsMargins(24, 24, 24, 24)
+        card_layout.setContentsMargins(
+            24, 24, 24, 24
+        )
         card_layout.setSpacing(16)
-
-        title = QLabel("Menulis / Tracing")
+        # HEADER
+        header = QHBoxLayout()
+        title = QLabel("Tracing")
         title.setObjectName("sectionTitle")
-        card_layout.addWidget(title)
-
+        header.addWidget(title)
+        header.addStretch()
+        self.tracing_upload_button = QPushButton(
+            "Upload Gambar"
+        )
+        self.tracing_upload_button.setObjectName(
+            "primaryButton"
+        )
+        self.tracing_upload_button.clicked.connect(
+            self._upload_tracing_assets
+        )
+        header.addWidget(
+            self.tracing_upload_button
+        )
+        card_layout.addLayout(header)
+        # DESCRIPTION
         description = QLabel(
-            "Masukkan angka atau pola yang ingin ditelusuri oleh anak."
+            "Pilih gambar tracing dari koleksi aset "
+            "atau tambahkan gambar sendiri."
         )
         description.setObjectName("materialInfo")
         description.setWordWrap(True)
         card_layout.addWidget(description)
-
-        self.tracing_input_label = QLabel("Angka / Pola Tracing")
-        self.tracing_input_label.setObjectName("formLabel")
-
-        self.tracing_input = QLineEdit()
-        self.tracing_input.setObjectName("formInput")
-        self.tracing_input.setPlaceholderText("Contoh: 1 2 3")
-        self.tracing_input.setMaxLength(30)
-
-        card_layout.addWidget(self.tracing_input_label)
-        card_layout.addWidget(self.tracing_input)
-
-        self.tracing_instruction_label = QLabel("Instruksi")
-        self.tracing_instruction_label.setObjectName("formLabel")
-
-        self.tracing_instruction_input = QLineEdit()
-        self.tracing_instruction_input.setObjectName("formInput")
-        self.tracing_instruction_input.setText(
-            "Telusuri angka mengikuti garis titik-titik."
+        # CATEGORY FILTER
+        self.tracing_category_combo = QComboBox()
+        self.tracing_category_combo.setObjectName(
+            "formCombo"
         )
-
-        card_layout.addWidget(self.tracing_instruction_label)
-        card_layout.addWidget(self.tracing_instruction_input)
-
-        card_layout.addStretch()
-
-        layout.addWidget(card)
+        self.tracing_category_combo.addItem(
+            "Semua Kategori",
+            None,
+        )
+        for label, folder in self.TRACING_CATEGORIES.items():
+            self.tracing_category_combo.addItem(
+                label,
+                folder,
+            )
+        self.tracing_category_combo.currentIndexChanged.connect(
+            self._refresh_tracing_assets
+        )
+        card_layout.addWidget(
+            self.tracing_category_combo
+        )
+        # ASSET COUNT
+        self.tracing_asset_count = QLabel(
+            "0 gambar"
+        )
+        self.tracing_asset_count.setObjectName(
+            "materialInfo"
+        )
+        card_layout.addWidget(
+            self.tracing_asset_count
+        )
+        # SCROLL AREA
+        self.tracing_scroll = QScrollArea()
+        self.tracing_scroll.setWidgetResizable(True)
+        self.tracing_scroll.setFrameShape(
+            QFrame.Shape.NoFrame
+        )
+        self.tracing_asset_container = QWidget()
+        self.tracing_grid = QGridLayout(
+            self.tracing_asset_container
+        )
+        self.tracing_grid.setContentsMargins(
+            4, 4, 4, 4
+        )
+        self.tracing_grid.setSpacing(14)
+        self.tracing_grid.setAlignment(
+            Qt.AlignmentFlag.AlignTop
+        )
+        self.tracing_scroll.setWidget(
+            self.tracing_asset_container
+        )
+        card_layout.addWidget(
+            self.tracing_scroll,
+            1,
+        )
+        layout.addWidget(card, 1)
         return page
     
     # TRACING ASSET SCANNER
@@ -1004,27 +1057,24 @@ class MazeEditor(QWidget):
             self.preview_button.setEnabled(
                 True
             )
-       
         elif activity_type == "Tracing":
             self.activity_stack.setCurrentWidget(
                 self.tracing_page
             )
-
             self.maze_asset_card.setVisible(False)
             self.numerasi_subtype_label.setVisible(False)
             self.numerasi_subtype_combo.setVisible(False)
+            self.number_path_asset_label.setVisible(False)
+            self.number_path_asset_row.setVisible(False)
             self.instruction_label.setVisible(False)
             self.instruction_input.setVisible(False)
 
             self.preview_button.setEnabled(
-                bool(self.tracing_input.text().strip())
+                self.selected_tracing_asset is not None
             )
-            self.tracing_input.textChanged.connect(
-            lambda text: self.preview_button.setEnabled(
-                bool(text.strip())
-            )
-        )
 
+            self._refresh_tracing_assets()
+    
     # DIFFICULTY
     def _difficulty_changed(
         self,
@@ -1175,21 +1225,6 @@ class MazeEditor(QWidget):
         self.instruction_input.setText(
             self.DEFAULT_INSTRUCTION
         )
-
-        # Tentukan halaman berdasarkan jenis aktivitas
-        activity_type = self.material_data.get("activity_type")
-
-        target_activity = (
-            "Tracing"
-            if activity_type == "Maze / Tracing"
-            else "Maze"
-        )
-
-        self.activity_combo.blockSignals(True)
-        self.activity_combo.setCurrentText(target_activity)
-        self.activity_combo.blockSignals(False)
-
-        self._activity_changed(target_activity)
     
     # RESET
     def reset_form(self):
@@ -1397,15 +1432,12 @@ class MazeEditor(QWidget):
     def _preview(self):
         # TRACING
         if self.activity_type == "Tracing":
-            tracing_text = self.tracing_input.text().strip()
-
-            if not tracing_text:
+            if self.selected_tracing_asset is None:
                 QMessageBox.warning(
                     self,
-                    "Data Belum Lengkap",
-                    "Isi angka atau pola yang akan ditelusuri.",
+                    "Gambar Belum Dipilih",
+                    "Pilih gambar Tracing terlebih dahulu.",
                 )
-                self.tracing_input.setFocus()
                 return
 
             tracing_data = {
@@ -1416,9 +1448,8 @@ class MazeEditor(QWidget):
                     "title",
                     "Tracing",
                 ),
-                "instruction": self.tracing_instruction_input.text().strip()
-                    or "Tebalkan angka mengikuti garis titik-titik.",
-                "tracing_text": tracing_text,
+                "instruction": self.TRACING_DEFAULT_INSTRUCTION,
+                "tracing_asset": self.selected_tracing_asset,
             }
 
             self.preview_requested.emit(tracing_data)
@@ -1453,7 +1484,7 @@ class MazeEditor(QWidget):
 
                     width, height = maze_sizes[difficulty]
 
-                    generator = MeatFighterMazeGenerator(
+                    generator = NumerasiMeatFighterMazeGenerator(
                         MazeOptions(
                             width=width,
                             height=height,
@@ -1480,7 +1511,7 @@ class MazeEditor(QWidget):
                     "title": self.material_data.get("title", "Number Path"),
                     "difficulty": difficulty,
                     "instruction": "Mulai dari START. Cari angka secara berurutan hingga FINISH.",
-                    "meatfighter_maze": maze,
+                    "numerasi_meatfighter_maze": maze,
                     "start_asset": self.selected_assets[0],
                     "finish_asset": self.selected_assets[1],
                 }
@@ -1537,13 +1568,13 @@ class MazeEditor(QWidget):
             instruction = self.DEFAULT_INSTRUCTION
 
         try:
-            maze_generator = MazeGenerator(
+            puzzle_maze_generator = PuzzleMazeGenerator(
                 width_mm=maze_settings["width_mm"],
                 height_mm=maze_settings["height_mm"],
                 side_length_mm=maze_settings["side_length_mm"],
             )
 
-            maze_generator.generate()
+            puzzle_maze_generator.generate()
 
         except Exception as error:
             QMessageBox.critical(
@@ -1567,7 +1598,7 @@ class MazeEditor(QWidget):
             "sub_activity_type": "Maze",
             "title": title,
             "difficulty": maze_settings["difficulty"],
-            "maze_generator": maze_generator,
+            "puzzle_maze_generator": puzzle_maze_generator,
             "start_asset": self.selected_assets[0],
             "finish_asset": self.selected_assets[1],
             "width_mm": maze_settings["width_mm"],

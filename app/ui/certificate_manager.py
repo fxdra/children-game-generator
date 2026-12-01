@@ -1,8 +1,8 @@
-"""UI paket aktivitas, konfirmasi orang tua, dan Certificate GameAnak."""
 from __future__ import annotations
 
 from datetime import datetime
 from html import escape
+from turtle import left, right
 
 from PySide6.QtCore import Qt, QMarginsF
 from PySide6.QtGui import QTextDocument
@@ -142,8 +142,8 @@ class CertificateManager(QWidget):
 
     def _setup_ui(self):
         main = QVBoxLayout(self)
-        main.setContentsMargins(36, 32, 36, 32)
-        main.setSpacing(20)
+        main.setContentsMargins(28, 26, 28, 26)
+        main.setSpacing(22)
 
         header = QHBoxLayout()
         heading = QVBoxLayout()
@@ -162,7 +162,7 @@ class CertificateManager(QWidget):
         main.addLayout(header)
 
         body = QHBoxLayout()
-        body.setSpacing(18)
+        body.setSpacing(16)
 
         left = QFrame()
         left.setObjectName("certificatePanel")
@@ -176,7 +176,9 @@ class CertificateManager(QWidget):
         self.package_list.setObjectName("packageList")
         self.package_list.currentItemChanged.connect(self._select_package)
         left_layout.addWidget(self.package_list, 1)
-        body.addWidget(left, 1)
+        body.addWidget(left, 0)
+        left.setMinimumWidth(260)
+        left.setMaximumWidth(340)
 
         right = QFrame()
         right.setObjectName("certificatePanel")
@@ -219,10 +221,132 @@ class CertificateManager(QWidget):
         self.certificate_button.clicked.connect(self._export_certificate)
         footer.addWidget(self.certificate_button)
         right_layout.addLayout(footer)
-        body.addWidget(right, 2)
+        right.setMinimumWidth(420)
+        body.addWidget(right, 1)
         main.addLayout(body, 1)
 
         self._show_empty_detail()
+
+        self.setStyleSheet("""
+            QWidget#certificateManager {
+                background-color: #F5F7FB;
+                color: #1E293B;
+                font-family: "Segoe UI";
+            }
+
+            QLabel#pageTitle {
+                color: #172033;
+                font-size: 25px;
+                font-weight: 700;
+                background: transparent;
+            }
+
+            QLabel#pageSubtitle {
+                color: #64748B;
+                font-size: 12px;
+                background: transparent;
+            }
+
+            QFrame#certificatePanel {
+                background-color: #FFFFFF;
+                border: 1px solid #E2E8F0;
+                border-radius: 12px;
+            }
+
+            QLabel#certificateSectionTitle {
+                color: #1E293B;
+                font-size: 15px;
+                font-weight: 700;
+                background: transparent;
+            }
+
+            QLabel#progressValue {
+                color: #2563EB;
+                font-size: 22px;
+                font-weight: 700;
+                background: transparent;
+            }
+
+            QListWidget#packageList {
+                background-color: #FFFFFF;
+                border: none;
+                outline: none;
+                color: #334155;
+                font-size: 12px;
+            }
+
+            QListWidget#packageList::item {
+                padding: 13px 12px;
+                margin: 3px 0;
+                border-radius: 7px;
+                border: 1px solid transparent;
+            }
+
+            QListWidget#packageList::item:hover {
+                background-color: #F1F5F9;
+            }
+
+            QListWidget#packageList::item:selected {
+                background-color: #EFF6FF;
+                color: #1D4ED8;
+                border: 1px solid #BFDBFE;
+            }
+
+            QFrame#activityProgressRow {
+                background-color: #F8FAFC;
+                border: 1px solid #E2E8F0;
+                border-radius: 8px;
+            }
+
+            QLabel#activityTitle {
+                color: #1E293B;
+                font-size: 12px;
+                font-weight: 600;
+                background: transparent;
+            }
+
+            QCheckBox {
+                spacing: 8px;
+                color: #334155;
+            }
+
+            QCheckBox::indicator {
+                width: 18px;
+                height: 18px;
+            }
+
+            QProgressBar {
+                background-color: #E2E8F0;
+                border: none;
+                border-radius: 5px;
+                height: 10px;
+            }
+
+            QProgressBar::chunk {
+                background-color: #2563EB;
+                border-radius: 5px;
+            }
+
+            QPushButton#primaryButton {
+                background-color: #2563EB;
+                color: #FFFFFF;
+                border: none;
+                border-radius: 8px;
+                padding: 11px 18px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            QPushButton#primaryButton:hover {
+                background-color: #1D4ED8;
+            }
+
+            QPushButton#primaryButton:disabled {
+                background-color: #CBD5E1;
+                color: #64748B;
+            }
+        """)
+
 
     def refresh_packages(self):
         selected_id = self.current_package.get("package_id") if self.current_package else None

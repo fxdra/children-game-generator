@@ -46,7 +46,7 @@ class NumerasiMazePreviewDialog(QDialog):
 
     def _load_preview(self):
         try:
-            maze = self.maze_data.get("meatfighter_maze")
+            maze = self.maze_data.get("numerasi_meatfighter_maze")
 
             if maze is None:
                 raise ValueError(
@@ -89,7 +89,7 @@ class NumerasiMazePreviewDialog(QDialog):
     def _export_pdf(self):
         try:
             subtype = self.maze_data.get("sub_activity_type")
-            maze = self.maze_data.get("meatfighter_maze")
+            maze = self.maze_data.get("numerasi_meatfighter_maze")
 
             if maze is None:
                 raise ValueError(

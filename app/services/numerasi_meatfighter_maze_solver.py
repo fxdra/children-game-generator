@@ -39,7 +39,7 @@ def _wire_terminal(maze: Maze, node: Node, rng: random.Random) -> None:
             return
 
 
-def solve_maze(maze: Maze, rng: random.Random) -> list[Node]:
+def solve_numerasi_meatfighter_maze(maze: Maze, rng: random.Random) -> list[Node]:
     border_nodes = find_border_nodes(maze, rng)
     best: list[Node] = []
     stack: list[Node] = []

@@ -4,7 +4,7 @@ import random
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from app.services.meatfighter_maze_renderer import MeatFighterMazeRenderer
+from app.services.numerasi_meatfighter_maze_renderer import NumerasiMeatFighterMazeRenderer
 from app.services.openmoji_asset import OpenMojiAssetService
 
 
@@ -49,7 +49,7 @@ class NumberPathRenderer:
         if offset_y + maze_height > 270:
             offset_y = 270.0 - maze_height
 
-        rendered = MeatFighterMazeRenderer(
+        rendered = NumerasiMeatFighterMazeRenderer(
             maze,
             cell_size_mm=cell_size,
             show_solution=False,
