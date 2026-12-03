@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import hashlib
@@ -211,6 +210,7 @@ class ContentService:
     def create_custom_content(
         self,
         payload: dict[str, Any],
+        generation_group_id: str | None = None,
     ) -> tuple[dict[str, Any], bool]:
 
         if not isinstance(payload, dict):
@@ -246,13 +246,14 @@ class ContentService:
             canonical.encode("utf-8")
         ).hexdigest()
 
-        existing = self.repository.find_by_fingerprint(fingerprint)
+        existing = self.repository.find_by_fingerprint(fingerprint, generation_group_id=generation_group_id)
 
         if existing:
             return existing, False
 
         record = {
             "id": str(uuid.uuid4()),
+            "generation_group_id": generation_group_id,
             "title": title,
             "category": category,
             "activity_type": activity_type,

@@ -109,8 +109,14 @@ class FlashcardPreviewDialog(QDialog):
         main_layout.setContentsMargins(20, 20, 20, 20)
         main_layout.setSpacing(12)
 
+        initial_cards = (
+            self.pages[self.current_page_index]
+            if self.pages
+            else []
+        )
+
         self.canvas = NumberCardCanvas(
-            cards=self.pages[self.current_page_index],
+            cards=initial_cards,
             parent=self,
         )
         main_layout.addWidget(self.canvas, 1)
@@ -197,3 +203,33 @@ class FlashcardPreviewDialog(QDialog):
             f"kartu_pintar_angka_{self.start_number}_"
             f"sampai_{self.end_number}.pdf"
         )
+
+        output_path, _ = QFileDialog.getSaveFileName(
+            self,
+            "Simpan Kartu Pintar Angka",
+            str(Path("output/pdf") / default_name),
+            "PDF Files (*.pdf)",
+        )
+
+        if not output_path:
+            return
+
+        try:
+            saved_path = NumberCardPDFService.export(
+                output_path=output_path,
+                start_number=self.start_number,
+                end_number=self.end_number,
+            )
+
+            QMessageBox.information(
+                self,
+                "Export Berhasil",
+                f"PDF berhasil disimpan di:\n{saved_path}",
+            )
+
+        except Exception as error:
+            QMessageBox.critical(
+                self,
+                "Export Gagal",
+                f"Gagal membuat PDF:\n{error}",
+            )

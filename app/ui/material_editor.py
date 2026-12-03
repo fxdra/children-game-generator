@@ -1,4 +1,3 @@
-
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QComboBox,
@@ -34,10 +33,6 @@ class MaterialEditor(QWidget):
         main_layout.setContentsMargins(36, 32, 36, 32)
         main_layout.setSpacing(24)
 
-        # =========================
-        # HEADER
-        # =========================
-
         title = QLabel("Buat Materi")
         title.setObjectName("pageTitle")
 
@@ -48,10 +43,6 @@ class MaterialEditor(QWidget):
 
         main_layout.addWidget(title)
         main_layout.addWidget(subtitle)
-
-        # =========================
-        # FORM CARD
-        # =========================
 
         form_card = QFrame()
         form_card.setObjectName("contentCard")
@@ -163,10 +154,6 @@ class MaterialEditor(QWidget):
         main_layout.addWidget(form_card)
 
         main_layout.addStretch()
-
-        # =========================
-        # FOOTER BUTTON
-        # =========================
 
         footer_layout = QHBoxLayout()
         footer_layout.setSpacing(12)

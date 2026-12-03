@@ -13,7 +13,6 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-
 class WorksheetEditor(QWidget):
     back_requested = Signal()
     preview_requested = Signal(dict)

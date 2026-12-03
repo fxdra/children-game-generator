@@ -12,8 +12,14 @@ class OpenMojiAssetService:
     ASSETS = {
         "apple": "1F34E.svg",
         "banana": "1F34C.svg",
+        "bee": "1F41D.svg",
+        "bird": "1F426.svg",
         "cat": "1F408.svg",
+        "cow": "1F404.svg",
         "dog": "1F415.svg",
+        "heart": "2764.svg",
+        "smile": "1F604.svg",
+        "star": "2B50.svg",
     }
 
     # The index is shared by every picker instance. It is invalidated if the

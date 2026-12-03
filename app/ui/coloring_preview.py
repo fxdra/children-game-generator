@@ -15,8 +15,6 @@ from PySide6.QtWidgets import (
 
 from app.services.coloring_renderer import ColoringRenderer
 from app.services.coloring_pdf import ColoringPDF
-from app.services.coloring_renderer import ColoringRenderer
-from app.services.coloring_pdf import ColoringPDF
 
 class ColoringPreviewDialog(QDialog):
 

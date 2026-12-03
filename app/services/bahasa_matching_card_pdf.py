@@ -33,10 +33,6 @@ class MatchingCardPDFService:
 
         page_width, page_height = A4
 
-        # =========================
-        # DATA
-        # =========================
-
         title = matching_data.get(
             "title",
             "Matching Card",
@@ -56,10 +52,6 @@ class MatchingCardPDFService:
             pairs,
             mode,
         )
-
-        # =========================
-        # PAGE
-        # =========================
 
         margin_x = 50
         margin_top = 45
@@ -96,10 +88,6 @@ class MatchingCardPDFService:
             )
         ) / rows
 
-        # =========================
-        # TITLE
-        # =========================
-
         pdf.setFont(
             "Helvetica-Bold",
             18,
@@ -110,10 +98,6 @@ class MatchingCardPDFService:
             page_height - 35,
             title,
         )
-
-        # =========================
-        # CARDS
-        # =========================
 
         for index, card in enumerate(
             cards
@@ -161,10 +145,6 @@ class MatchingCardPDFService:
         mode: str,
     ):
         randomizer = Random()
-
-        # =========================
-        # GAMBAR ↔ GAMBAR
-        # =========================
 
         if mode == "Gambar ↔ Gambar":
 
@@ -215,10 +195,6 @@ class MatchingCardPDFService:
 
             return cards
 
-        # =========================
-        # GAMBAR ↔ KATA
-        # =========================
-
         words = [
             pair["word"]
             for pair in pairs
@@ -266,9 +242,6 @@ class MatchingCardPDFService:
         height,
         card,
     ):
-        # =========================
-        # CARD BORDER
-        # =========================
 
         pdf.setLineWidth(
             1.2
@@ -284,10 +257,6 @@ class MatchingCardPDFService:
             fill=0,
         )
 
-        # =========================
-        # IMAGE CARD
-        # =========================
-
         if card["type"] == "image":
             cls._draw_asset(
                 pdf,
@@ -297,10 +266,6 @@ class MatchingCardPDFService:
                 width,
                 height,
             )
-
-        # =========================
-        # WORD CARD
-        # =========================
 
         else:
             word = card.get(

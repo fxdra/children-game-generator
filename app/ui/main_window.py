@@ -1,3 +1,5 @@
+import uuid
+
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QMainWindow,
@@ -5,6 +7,7 @@ from PySide6.QtWidgets import (
     QStackedWidget,
     QWidget,
 )
+from numpy import record
 
 from app.core.activity_router import ActivityRouter
 from app.ui.dashboard import Dashboard
@@ -34,7 +37,7 @@ class MainWindow(QMainWindow):
         self.resize(1200, 760)
         self.setMinimumSize(1000, 650)
         self.content_service = ContentService()
-        self.content_service = ContentService()
+        self.current_generation_group_id = None
         self.activity_router = ActivityRouter()
 
         self._setup_ui()
@@ -214,16 +217,18 @@ class MainWindow(QMainWindow):
                     "untuk aktivitas ini belum tersedia."
                 ),
             )
+        self.current_generation_group_id = str(uuid.uuid4())
 
     def _save_to_content_library(self, payload: dict):
         try:
-            record, created = self.content_service.create_custom_content(payload)
+            record, created = self.content_service.create_custom_content(payload, generation_group_id=self.current_generation_group_id,)
             message = (
                 f"Konten tersimpan di Library: {record['title']}"
                 if created
                 else f"Konten sudah tersedia di Library: {record['title']}"
             )
             self.statusBar().showMessage(message, 5000)
+            return record
         except Exception as error:
             QMessageBox.warning(
                 self,
@@ -234,6 +239,7 @@ class MainWindow(QMainWindow):
                     f"{error}"
                 ),
             )
+            return None
 
     def _worksheet_preview(self, worksheet_data: dict):
         self._save_to_content_library(worksheet_data)

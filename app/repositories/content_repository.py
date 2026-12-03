@@ -1,4 +1,3 @@
-"""Persistent JSON repository for GameAnak activity content."""
 from __future__ import annotations
 
 import json
@@ -10,7 +9,6 @@ from typing import Any
 
 
 class ContentRepository:
-    """Stores activity-specific payloads in one shared JSON library."""
 
     def __init__(self, file_path: str | Path | None = None):
         project_root = Path(__file__).resolve().parents[2]
@@ -75,10 +73,15 @@ class ContentRepository:
                 return item
         return None
 
-    def find_by_fingerprint(self, fingerprint: str) -> dict[str, Any] | None:
+    def find_by_fingerprint(self, fingerprint,generation_group_id=None,):
         for item in self._read()["items"]:
-            if item.get("fingerprint") == fingerprint and item.get("status", "active") == "active":
+            if (
+                item.get("fingerprint") == fingerprint
+                and item.get("generation_group_id") == generation_group_id
+                and item.get("status", "active") == "active"
+            ):
                 return item
+
         return None
 
     def save(self, item: dict[str, Any]) -> dict[str, Any]:
@@ -126,3 +129,25 @@ class ContentRepository:
             return False
         self._write(data)
         return True
+    
+    def delete_by_generation_group_id(self, generation_group_id: str) -> int:
+        if not generation_group_id:
+            return 0
+
+        data = self._read()
+        original_count = len(data["items"])
+
+        data["items"] = [
+            item
+            for item in data["items"]
+            if item.get("generation_group_id") != generation_group_id
+        ]
+
+        deleted_count = original_count - len(data["items"])
+
+        if deleted_count == 0:
+            return 0
+
+        self._write(data)
+        return deleted_count
+
