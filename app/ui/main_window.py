@@ -19,14 +19,16 @@ from app.ui.sidebar import Sidebar
 from app.ui.certificate_manager import CertificateManager
 from app.ui.worksheet_editor import WorksheetEditor
 from app.ui.worksheet_preview import WorksheetPreviewDialog
-from app.ui.bahasa_matching_card_preview import MatchingCardPreviewDialog
 from app.ui.numerasi_matching_card_preview import NumerasiMatchingCardPreviewDialog
+from app.ui.numerasi_maze_preview import NumerasiMazePreviewDialog
+from app.ui.numerasi_quest import NumerasiQuestEditor
+from app.ui.numerasi_quest_preview import NumerasiQuestPreviewDialog
+from app.ui.bahasa_matching_card_preview import MatchingCardPreviewDialog
 from app.ui.coloring_editor import ColoringEditor
 from app.ui.coloring_preview import ColoringPreviewDialog
 from app.ui.maze_activity_editor import MazeActivityEditor
 from app.ui.puzzle_maze_preview import PuzzleMazePreviewDialog
 from app.ui.tracing_preview import TracingPreviewDialog
-from app.ui.numerasi_maze_preview import NumerasiMazePreviewDialog
 from app.ui.flashcard_preview import FlashcardPreviewDialog
 from app.services.content_service import ContentService
 
@@ -62,6 +64,7 @@ class MainWindow(QMainWindow):
         self.bahasa_matching_card_editor = BahasaMatchingCardEditor()
         self.numerasi_matching_card_editor = NumerasiMatchingCardEditor()
         self.worksheet_editor = WorksheetEditor()
+        self.numerasi_quest_editor = NumerasiQuestEditor()
         self.coloring_editor = ColoringEditor()
         self.maze_activity_editor = MazeActivityEditor()
         self.pages.addWidget(self.dashboard)
@@ -71,6 +74,7 @@ class MainWindow(QMainWindow):
         self.pages.addWidget(self.worksheet_editor)
         self.pages.addWidget(self.bahasa_matching_card_editor)
         self.pages.addWidget(self.numerasi_matching_card_editor)
+        self.pages.addWidget(self.numerasi_quest_editor)
         self.pages.addWidget(self.coloring_editor)
         self.pages.addWidget(self.maze_activity_editor)
         
@@ -100,6 +104,12 @@ class MainWindow(QMainWindow):
         )
         self.numerasi_matching_card_editor.preview_requested.connect(
             self._numerasi_matching_card_preview
+        )
+        self.numerasi_quest_editor.back_requested.connect(
+            self._back_to_material_editor
+        )
+        self.numerasi_quest_editor.preview_requested.connect(
+            self._numerasi_quest_preview
         )
         self.coloring_editor.back_requested.connect(
             self._back_to_material_editor
@@ -143,7 +153,6 @@ class MainWindow(QMainWindow):
     def _back_to_material_editor(self):
         self.pages.setCurrentWidget(self.material_editor)
     
-    
     # MATERIAL SETUP
     def _material_setup_completed(self, material_data: dict):
         category = material_data.get("category")
@@ -180,6 +189,11 @@ class MainWindow(QMainWindow):
             self.numerasi_matching_card_editor.reset_form()
             self.numerasi_matching_card_editor.set_material_data(material_data)
             self.pages.setCurrentWidget(self.numerasi_matching_card_editor)
+
+        elif route_key == "Numerasi:Quest":
+            self.numerasi_quest_editor.reset_form()
+            self.numerasi_quest_editor.set_material_data(material_data)
+            self.pages.setCurrentWidget(self.numerasi_quest_editor)
 
         elif route_key == "Bahasa:Matching Card":
             self.bahasa_matching_card_editor.reset_form()
@@ -242,26 +256,94 @@ class MainWindow(QMainWindow):
             return None
 
     def _worksheet_preview(self, worksheet_data: dict):
-        self._save_to_content_library(worksheet_data)
+        record = self._save_to_content_library(worksheet_data)
+
+        generation_group_id = (
+            record.get("generation_group_id")
+            if record
+            else None
+        )
+
+        cleanup_callback = None
+
+        if generation_group_id:
+            cleanup_callback = lambda group_id=generation_group_id: (
+                self.content_service.delete_content_group(group_id)
+            )
+
         dialog = WorksheetPreviewDialog(
             worksheet_data,
             self,
+            cleanup_callback=cleanup_callback,
         )
         dialog.exec()
-    
+
     def _matching_card_preview(self, matching_data: dict):
-        self._save_to_content_library(matching_data)
+        record = self._save_to_content_library(matching_data)
+
+        generation_group_id = (
+            record.get("generation_group_id")
+            if record
+            else None
+        )
+
+        cleanup_callback = None
+
+        if generation_group_id:
+            cleanup_callback = lambda group_id=generation_group_id: (
+                self.content_service.delete_content_group(group_id)
+            )
+
         dialog = MatchingCardPreviewDialog(
             matching_data,
             self,
+            cleanup_callback=cleanup_callback,
         )
         dialog.exec()
-    
+
     def _numerasi_matching_card_preview(self, matching_data: dict):
-        self._save_to_content_library(matching_data)
+        record = self._save_to_content_library(matching_data)
+
+        generation_group_id = (
+            record.get("generation_group_id")
+            if record
+            else None
+        )
+
+        cleanup_callback = None
+
+        if generation_group_id:
+            cleanup_callback = lambda group_id=generation_group_id: (
+                self.content_service.delete_content_group(group_id)
+            )
+
         dialog = NumerasiMatchingCardPreviewDialog(
             matching_data,
             self,
+            cleanup_callback=cleanup_callback,
+        )
+        dialog.exec()
+
+    def _numerasi_quest_preview(self, quest_data: dict):
+        record = self._save_to_content_library(quest_data)
+
+        generation_group_id = (
+            record.get("generation_group_id")
+            if record
+            else None
+        )
+
+        cleanup_callback = None
+
+        if generation_group_id:
+            cleanup_callback = lambda group_id=generation_group_id: (
+                self.content_service.delete_content_group(group_id)
+            )
+
+        dialog = NumerasiQuestPreviewDialog(
+            quest_data,
+            self,
+            cleanup_callback=cleanup_callback,
         )
         dialog.exec()
 
@@ -482,19 +564,6 @@ class MainWindow(QMainWindow):
             QDoubleSpinBox#formSpinBox:focus {
                 border: 1px solid #2F6FED;
                 background-color: #2B2B2B;
-            }
-            QSpinBox#formSpinBox::up-button,
-            QSpinBox#formSpinBox::down-button,
-            QDoubleSpinBox#formSpinBox::up-button,
-            QDoubleSpinBox#formSpinBox::down-button {
-                background-color: #2B2B2B;
-                border: none;
-            }
-            QSpinBox#formSpinBox::up-button:hover,
-            QSpinBox#formSpinBox::down-button:hover,
-            QDoubleSpinBox#formSpinBox::up-button:hover,
-            QDoubleSpinBox#formSpinBox::down-button:hover {
-                background-color: #30415F;
             }
             QLineEdit#formInput {
                 placeholder-text-color: #9DA8BA;

@@ -248,10 +248,10 @@ class MatchingCardCanvas(QWidget):
             )
 
             rect = QRectF(
-                x,
-                y,
-                card_width,
-                card_height,
+                x + card_width * 0.10,
+                y + card_height * 0.15,
+                card_width * 0.80,
+                card_height * 0.70,
             )
 
             self._draw_card(
@@ -434,16 +434,55 @@ class MatchingCardCanvas(QWidget):
             | Qt.TextWordWrap,
             card["word"],
         )
+
+        # =========================
+        # CONNECTION DOT
+        # =========================
+
+        dot_radius = max(
+            4,
+            rect.width() * 0.015,
+        )
+
+        dot_x = (
+            rect.right()
+            if card["type"] == "image"
+            else rect.left()
+        )
+
+        dot_y = rect.center().y()
+
+        painter.setPen(
+            QPen(
+                Qt.black,
+                1,
+            )
+        )
+
+        painter.setBrush(
+            Qt.black
+        )
+
+        painter.drawEllipse(
+            QRectF(
+                dot_x - dot_radius,
+                dot_y - dot_radius,
+                dot_radius * 2,
+                dot_radius * 2,
+            )
+        )
     
 class MatchingCardPreviewDialog(QDialog):
     def __init__(
         self,
         matching_data: dict,
         parent=None,
+        cleanup_callback=None,
     ):
         super().__init__(parent)
 
         self.matching_data = matching_data
+        self.cleanup_callback = cleanup_callback
 
         self.setWindowTitle(
             "Preview Matching Card"
@@ -563,16 +602,6 @@ class MatchingCardPreviewDialog(QDialog):
                 output_path,
             )
 
-            QMessageBox.information(
-                self,
-                "Berhasil",
-                (
-                    "Matching Card berhasil "
-                    "diekspor ke:\n\n"
-                    f"{output_path}"
-                ),
-            )
-
         except Exception as error:
             QMessageBox.critical(
                 self,
@@ -583,3 +612,38 @@ class MatchingCardPreviewDialog(QDialog):
                     f"{error}"
                 ),
             )
+            return
+
+        deleted_count = 0
+
+        if self.cleanup_callback:
+            try:
+                deleted_count = self.cleanup_callback()
+
+            except Exception as error:
+                QMessageBox.warning(
+                    self,
+                    "PDF Berhasil, Cleanup Gagal",
+                    (
+                        "Matching Card berhasil diekspor:\n\n"
+                        f"{output_path}\n\n"
+                        "Namun konten Library gagal dibersihkan.\n\n"
+                        f"Detail: {error}"
+                    ),
+                )
+                return
+
+        QMessageBox.information(
+            self,
+            "Berhasil",
+            (
+                "Matching Card berhasil diekspor ke:\n\n"
+                f"{output_path}\n\n"
+                f"{deleted_count} konten berhasil dihapus dari Library."
+                if self.cleanup_callback
+                else (
+                    "Matching Card berhasil diekspor ke:\n\n"
+                    f"{output_path}"
+                )
+            ),
+        )

@@ -26,9 +26,10 @@ from app.services.openmoji_asset import OpenMojiAssetService
 class WorksheetCanvas(QWidget):
     """Canvas preview worksheet dengan rasio A4 Portrait."""
 
-    def __init__(self, worksheet_data: dict):
-        super().__init__()
+    def __init__(self, worksheet_data: dict, parent=None, cleanup_callback=None,):
+        super().__init__(parent)
         self.worksheet_data = worksheet_data
+        self.cleanup_callback = cleanup_callback
         self.setMinimumSize(500, 707)
         self.setAttribute(Qt.WA_StyledBackground, True)
 
@@ -281,9 +282,15 @@ class WorksheetCanvas(QWidget):
 
 
 class WorksheetPreviewDialog(QDialog):
-    def __init__(self, worksheet_data: dict, parent=None):
+    def __init__(
+        self,
+        worksheet_data: dict,
+        parent=None,
+        cleanup_callback=None,
+    ):
         super().__init__(parent)
         self.worksheet_data = worksheet_data
+        self.cleanup_callback = cleanup_callback
         self.setWindowTitle("Preview Worksheet")
         self.resize(900, 800)
         self._setup_ui()
@@ -324,17 +331,49 @@ class WorksheetPreviewDialog(QDialog):
             default_path,
             "PDF Files (*.pdf)",
         )
+
         if not file_path:
             return
 
+        # TAHAP 1: EXPORT PDF
         try:
             WorksheetPDFService.generate(self.worksheet_data, file_path)
-            QMessageBox.information(
-                self, "Berhasil",
-                f"Worksheet berhasil disimpan:\n{file_path}",
-            )
+
         except Exception as error:
             QMessageBox.critical(
-                self, "Gagal Export PDF",
+                self,
+                "Gagal Export PDF",
                 f"Terjadi kesalahan saat membuat PDF:\n{error}",
             )
+            return
+
+        # TAHAP 2: CLEANUP CONTENT LIBRARY
+        deleted_count = 0
+
+        if self.cleanup_callback:
+            try:
+                deleted_count = self.cleanup_callback()
+
+            except Exception as error:
+                QMessageBox.warning(
+                    self,
+                    "PDF Berhasil, Cleanup Gagal",
+                    (
+                        f"Worksheet berhasil disimpan:\n{file_path}\n\n"
+                        "Namun konten di Library gagal dibersihkan.\n\n"
+                        f"Detail: {error}"
+                    ),
+                )
+                return
+
+        QMessageBox.information(
+            self,
+            "Berhasil",
+            (
+                f"Worksheet berhasil disimpan:\n{file_path}\n\n"
+                f"{deleted_count} konten berhasil dihapus dari Library."
+                if self.cleanup_callback
+                else f"Worksheet berhasil disimpan:\n{file_path}"
+            ),
+        )
+

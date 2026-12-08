@@ -278,3 +278,13 @@ class ContentService:
 
     def get_content(self, content_id: str):
         return self.repository.get(content_id)
+
+    
+    def delete_content_group(self, generation_group_id: str) -> int:
+        if not generation_group_id:
+            return 0
+
+        return self.repository.delete_by_generation_group_id(
+            generation_group_id
+        )
+

@@ -9663,6 +9663,290 @@
       "source": "custom",
       "updated_at": "2026-12-03T11:28:36+00:00",
       "created_at": "2026-12-03T11:28:36+00:00"
+    },
+    {
+      "id": "8e4dbb58-188d-4023-8879-d4e9ab23163a",
+      "generation_group_id": "d13ecdd0-6158-4122-8b90-7c178383eec3",
+      "title": "A",
+      "category": "Numerasi",
+      "activity_type": "Worksheet",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "A",
+        "activity_type": "Worksheet",
+        "age": "5 Tahun",
+        "answer": "54",
+        "category": "Numerasi",
+        "instruction": "Kerjakan aktivitas berikut.",
+        "question": "Ada berapa apel?",
+        "title": "A",
+        "worksheet_type": "Menghitung"
+      },
+      "fingerprint": "8f57e86c24b302ee298a4a7ae1e932a4b8803f1b79570013071ecdc169ce07a7",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-04T04:19:22+00:00",
+      "created_at": "2026-12-04T04:19:22+00:00"
+    },
+    {
+      "id": "a7cf3890-ec04-450d-9e1d-bc07f1a4990b",
+      "generation_group_id": "d13ecdd0-6158-4122-8b90-7c178383eec3",
+      "title": "A",
+      "category": "Numerasi",
+      "activity_type": "Worksheet",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "A",
+        "activity_type": "Worksheet",
+        "age": "5 Tahun",
+        "answer": "5",
+        "category": "Numerasi",
+        "instruction": "Kerjakan aktivitas berikut.",
+        "question": "Ada berapa apel?",
+        "title": "A",
+        "worksheet_type": "Menghitung"
+      },
+      "fingerprint": "23bce09df3d4bf973eafdcef9a3fa7116eb33a44616ae96657d8c74dc626d4cb",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-04T04:19:52+00:00",
+      "created_at": "2026-12-04T04:19:52+00:00"
+    },
+    {
+      "id": "46d9f342-93d8-4b2e-b818-6344c2433079",
+      "generation_group_id": "1ebf7a02-93c4-4c2f-9358-7370a76e5d7e",
+      "title": "a",
+      "category": "Bahasa",
+      "activity_type": "Matching Card",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_type": "Matching Card",
+        "age": "5 Tahun",
+        "category": "Bahasa",
+        "matching_mode": "Gambar ↔ Kata",
+        "pairs": [
+          {
+            "asset": "1F34E",
+            "word": "Apel"
+          },
+          {
+            "asset": "1F354",
+            "word": "Hamburger"
+          },
+          {
+            "asset": "1F352",
+            "word": "Ceri"
+          },
+          {
+            "asset": "1F382",
+            "word": "Kue Ulang Tahun"
+          },
+          {
+            "asset": "1F415",
+            "word": "Anjing"
+          }
+        ],
+        "title": "a"
+      },
+      "fingerprint": "705b8f2cdcb4574fa63b5bdfb4776e95c347db906d29ee5f29daa92e812bf822",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-07T06:08:20+00:00",
+      "created_at": "2026-12-07T06:08:20+00:00"
+    },
+    {
+      "id": "44a0fe2a-ef91-4693-b46d-05abdc22393e",
+      "generation_group_id": "252c2d67-5051-49ca-823e-a684e138daaf",
+      "title": "A",
+      "category": "Bahasa",
+      "activity_type": "Matching Card",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_type": "Matching Card",
+        "age": "5 Tahun",
+        "category": "Bahasa",
+        "matching_mode": "Gambar ↔ Kata",
+        "pairs": [
+          {
+            "asset": "1F366",
+            "word": "Ice Cream"
+          },
+          {
+            "asset": "1F36B",
+            "word": "Coklat"
+          },
+          {
+            "asset": "1F36E",
+            "word": "Pudding"
+          },
+          {
+            "asset": "1F36F",
+            "word": "Madu"
+          },
+          {
+            "asset": "1F37F",
+            "word": "Popcorn"
+          }
+        ],
+        "title": "A"
+      },
+      "fingerprint": "f5f2d256da650825f4b08098114189a1b85031d09495b3e6089d1fe1eff789bb",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-07T06:15:03+00:00",
+      "created_at": "2026-12-07T06:15:03+00:00"
+    },
+    {
+      "id": "cc95ec9d-8ec7-4fa9-8c53-836add497e46",
+      "generation_group_id": "e8794763-5566-41df-97b7-72179c897bac",
+      "title": "A",
+      "category": "Bahasa",
+      "activity_type": "Matching Card",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_type": "Matching Card",
+        "age": "5 Tahun",
+        "category": "Bahasa",
+        "matching_mode": "Gambar ↔ Kata",
+        "pairs": [
+          {
+            "asset": "0035-FE0F-20E3",
+            "word": "KUCING"
+          },
+          {
+            "asset": "00AE",
+            "word": "ANJING"
+          },
+          {
+            "asset": "1F1E7-1F1F3",
+            "word": "APEL"
+          },
+          {
+            "asset": "1F1FA",
+            "word": "PISANG"
+          },
+          {
+            "asset": "1F330",
+            "word": "PAUS"
+          }
+        ],
+        "title": "A"
+      },
+      "fingerprint": "9693194e368f195bed20ad9e49cbcea88fdbaa0a746d61532bb55ba1488a284d",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-07T06:16:14+00:00",
+      "created_at": "2026-12-07T06:16:14+00:00"
+    },
+    {
+      "id": "743859a9-258e-4e4a-818f-aaa9a3f1d49c",
+      "generation_group_id": "0715bba9-3563-4205-8ffb-8f2e2260be71",
+      "title": "A",
+      "category": "Bahasa",
+      "activity_type": "Matching Card",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_type": "Matching Card",
+        "age": "5 Tahun",
+        "category": "Bahasa",
+        "matching_mode": "Gambar ↔ Kata",
+        "pairs": [
+          {
+            "asset": "00A9",
+            "word": "KUCING"
+          },
+          {
+            "asset": "00AE",
+            "word": "ANJING"
+          },
+          {
+            "asset": "1F31E",
+            "word": "APEL"
+          },
+          {
+            "asset": "1F319",
+            "word": "PISANG"
+          },
+          {
+            "asset": "1F308",
+            "word": "PAUS"
+          }
+        ],
+        "title": "A"
+      },
+      "fingerprint": "741b4c68341e2a7aef34738d218b33fa02d11c950fb1f3daf6d26e014694832f",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-07T06:17:48+00:00",
+      "created_at": "2026-12-07T06:17:48+00:00"
+    },
+    {
+      "id": "3f033202-86c1-4ed6-acbb-aaf62bad57ad",
+      "generation_group_id": "1222ee4c-86bc-4446-9172-ae900a69c5d5",
+      "title": "Quest Weekend",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Quest Weekend",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Dampingi anak mencari objek satu per satu. Berikan petunjuk jika anak mengalami kesulitan.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Dampingi anak mencari objek satu per satu. Berikan petunjuk jika anak mengalami kesulitan.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Dampingi anak mencari objek satu per satu. Berikan petunjuk jika anak mengalami kesulitan.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Quest Weekend"
+      },
+      "fingerprint": "bd8179e0619ecf251abc2da0482f2b7b1dd88fb590ae07c6817300a6c0849963",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-08T09:39:23+00:00",
+      "created_at": "2026-12-08T09:39:23+00:00"
     }
   ]
 }
