@@ -1,10 +1,10 @@
-
 from pathlib import Path
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
 
 
 class NumerasiQuestPDFService:
@@ -262,10 +262,22 @@ class NumerasiQuestPDFService:
                 9,
             )
 
+            # Sejajarkan titik tengah visual teks dengan checkbox.
+            ascent, descent = pdfmetrics.getAscentDescent(
+                "Helvetica", 9
+            )
+
+            checkbox_center_y = y - (1.5 * mm)
+            text_center_offset = (ascent + descent) / 2
+
+            text_baseline_y = (
+                checkbox_center_y - text_center_offset
+            )
+
             for line_index, line in enumerate(lines[:2]):
                 pdf.drawString(
                     x + 9 * mm,
-                    y - line_index * 4 * mm,
+                    text_baseline_y - line_index * 4 * mm,
                     line,
                 )
 

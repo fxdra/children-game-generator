@@ -32,25 +32,28 @@ class NumerasiQuestEditor(QWidget):
     }
 
     LEVELS = {
-        "Mudah": {
-            "mission_count": 3,
-            "object_count": 5,
-            "number_min": 1,
-            "number_max": 5,
-        },
-        "Sedang": {
-            "mission_count": 4,
-            "object_count": 10,
-            "number_min": 1,
-            "number_max": 10,
-        },
-        "Menantang": {
-            "mission_count": 5,
-            "object_count": 15,
-            "number_min": 1,
-            "number_max": 20,
-        },
-    }
+    "Mudah": {
+        "mission_count": 3,
+        "object_count": 5,
+        "number_min": 1,
+        "number_max": 5,
+        "max_checklist_items": 20,
+    },
+    "Sedang": {
+        "mission_count": 4,
+        "object_count": 7,
+        "number_min": 1,
+        "number_max": 7,
+        "max_checklist_items": 30,
+    },
+    "Menantang": {
+        "mission_count": 5,
+        "object_count": 8,
+        "number_min": 1,
+        "number_max": 8,
+        "max_checklist_items": 40,
+    },
+}
 
     OBJECT_CATALOG = {
         "hunting_number": [
@@ -132,7 +135,6 @@ class NumerasiQuestEditor(QWidget):
             "Kartu angka",
         ],
     }
-
 
     def __init__(self):
         super().__init__()
@@ -552,9 +554,9 @@ class NumerasiQuestEditor(QWidget):
                     catalog_key, objects
                 ),
                 "objects": objects,
-                "parent_guide": (
-                    "Dampingi anak mencari objek satu per satu. "
-                    "Berikan petunjuk jika anak mengalami kesulitan."
+                "parent_guide": self._default_parent_guide(
+                    catalog_key,
+                    index,
                 ),
             })
 
@@ -613,6 +615,55 @@ class NumerasiQuestEditor(QWidget):
             "Temukan angka dan bentuk yang ada di dalam daftar. "
             "Ikuti urutannya dan centang setiap objek yang berhasil ditemukan."
         )
+
+    def _default_parent_guide(self, catalog_key, mission_index):
+        guides = {
+            "hunting_number": [
+                "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+
+                "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+
+                "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+
+                "Berikan kesempatan kepada anak untuk memilih benda yang ingin dicari terlebih dahulu. Apresiasi setiap usaha yang dilakukan.",
+
+                "Setelah benda ditemukan, ajak anak menyebutkan nama benda tersebut dan menghitung jumlahnya jika memungkinkan.",
+
+                "Ajak anak mengingat kembali benda yang sudah ditemukan. Berikan petunjuk ringan untuk benda yang masih belum ditemukan.",
+            ],
+
+            "basket_counting": [
+                "Tunjukkan keranjang atau wadah yang akan digunakan. Berikan contoh memasukkan satu benda sambil menghitung bersama anak.",
+
+                "Ajak anak mengambil benda satu per satu. Minta anak menyebutkan jumlah benda yang dimasukkan ke dalam keranjang.",
+
+                "Dampingi anak menghitung benda secara perlahan. Pastikan setiap benda dihitung satu kali agar tidak terlewat.",
+
+                "Jika anak mengalami kesulitan menghitung, keluarkan benda dari keranjang dan ajak anak menghitungnya kembali bersama-sama.",
+
+                "Ajak anak membandingkan jumlah benda yang sudah dikumpulkan. Gunakan pertanyaan sederhana seperti 'Ada berapa benda di keranjang?'.",
+
+                "Berikan kesempatan kepada anak untuk menyelesaikan pengumpulan benda secara mandiri. Bantu hanya jika diperlukan.",
+            ],
+
+            "number_trail": [
+                "Ajak anak mengenali angka atau bentuk yang menjadi titik awal. Berikan contoh urutan pertama sebelum anak melanjutkan.",
+
+                "Minta anak menemukan angka berikutnya. Bacakan angka secara perlahan jika anak belum mengenalinya.",
+
+                "Dampingi anak mengikuti urutan angka satu per satu. Hindari memberikan terlalu banyak instruksi sekaligus.",
+
+                "Ajak anak menyebutkan angka yang sedang ditemukan. Berikan waktu agar anak dapat mengamati sebelum memilih.",
+
+                "Jika anak melewatkan urutan, arahkan kembali ke langkah sebelumnya tanpa menyalahkan atau terburu-buru.",
+
+                "Setelah jalur selesai, ajak anak mengulang urutan angka bersama-sama sebagai penguatan.",
+            ],
+        }
+
+        selected_guides = guides.get(catalog_key, guides["hunting_number"])
+
+        return selected_guides[mission_index % len(selected_guides)]
 
     def _set_missions(self, missions):
         self._save_current_mission()
