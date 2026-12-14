@@ -270,7 +270,7 @@ class NumerasiQuestEditor(QWidget):
         )
 
         settings_layout.addWidget(
-            self._create_label("Subjenis Quest"), 0, 1
+            self._create_label("Quest"), 0, 1
         )
         settings_layout.addWidget(
             self.quest_type_combo, 1, 1
@@ -284,7 +284,7 @@ class NumerasiQuestEditor(QWidget):
         )
 
         settings_layout.addWidget(
-            self._create_label("Tingkat Kesulitan"), 2, 1
+            self._create_label("Level"), 2, 1
         )
         settings_layout.addWidget(
             self.level_combo, 3, 1
@@ -551,7 +551,7 @@ class NumerasiQuestEditor(QWidget):
                 "mission_number": index + 1,
                 "title": f"Misi {index + 1}",
                 "instruction": self._default_instruction(
-                    catalog_key, objects
+                    catalog_key, objects, index,
                 ),
                 "objects": objects,
                 "parent_guide": self._default_parent_guide(
@@ -598,23 +598,39 @@ class NumerasiQuestEditor(QWidget):
 
         return rotated[:object_count]
 
-    def _default_instruction(self, catalog_key, objects):
-        if catalog_key == "hunting_number":
-            return (
-                "Temukan objek yang ada di dalam daftar. "
-                "Centang kotak setiap kali kamu berhasil menemukannya."
-            )
+    def _default_instruction(self, catalog_key, objects, mission_index):
+        instructions = {
+            "hunting_number": [
+                "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+                "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+                "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+                "Jelajahi area sekitarmu dan temukan benda berikutnya. Beri tanda centang jika berhasil!",
+                "Ayo selesaikan petualangan berburu benda ini. Temukan semua objek yang belum dicentang!",
+            ],
 
-        if catalog_key == "basket_counting":
-            return (
-                "Cari benda-benda yang ada di dalam daftar. "
-                "Kumpulkan benda tersebut, lalu centang jika sudah ditemukan."
-            )
+            "basket_counting": [
+                "Yuk, ambil benda yang ada dalam daftar dan masukkan ke dalam keranjang satu per satu!",
+                "Sekarang, kumpulkan benda berikutnya. Hitung setiap benda saat memasukkannya ke keranjang!",
+                "Ayo lanjutkan mengisi keranjang. Perhatikan jumlah benda yang sudah kamu kumpulkan!",
+                "Cari benda yang masih tersisa dan masukkan ke keranjang. Jangan lupa menghitungnya!",
+                "Selesaikan misi mengumpulkan benda. Hitung kembali semua benda di dalam keranjang!",
+            ],
 
-        return (
-            "Temukan angka dan bentuk yang ada di dalam daftar. "
-            "Ikuti urutannya dan centang setiap objek yang berhasil ditemukan."
+            "number_trail": [
+                "Yuk, temukan angka atau bentuk pertama dalam daftar dan ikuti urutannya!",
+                "Sekarang, lanjutkan jejakmu. Temukan angka atau bentuk berikutnya sesuai urutan!",
+                "Ayo terus ikuti jejak angka dan bentuk. Perhatikan urutannya agar tidak terlewat!",
+                "Temukan angka atau bentuk selanjutnya. Periksa kembali urutan yang sudah kamu ikuti!",
+                "Selesaikan petualangan jejak angka dan bentuk. Pastikan semua sudah ditemukan!",
+            ],
+        }
+
+        selected = instructions.get(
+            catalog_key,
+            instructions["hunting_number"],
         )
+
+        return selected[mission_index % len(selected)]
 
     def _default_parent_guide(self, catalog_key, mission_index):
         guides = {

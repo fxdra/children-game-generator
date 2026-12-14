@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QRectF
@@ -7,6 +6,7 @@ from PySide6.QtGui import (
     QFont,
     QPainter,
     QPen,
+    QPixmap,
 )
 from PySide6.QtWidgets import (
     QDialog,
@@ -38,6 +38,15 @@ class NumerasiQuestCanvas(QWidget):
 
         self.quest_data = quest_data
         self.page_index = 0
+
+        project_root = Path(__file__).resolve().parents[2]
+
+        template_path = project_root / "templates" / "quest" /"numerasi_quest_template.png"
+        self.template_image = QPixmap(str(template_path))
+        print("PROJECT ROOT :", project_root)
+        print("TEMPLATE PATH:", template_path)
+        print("FILE EXISTS  :", template_path.exists())
+        print("IMAGE LOADED :", not self.template_image.isNull())
 
         self.setMinimumSize(500, 707)
         self.setAttribute(Qt.WA_StyledBackground, True)
@@ -131,105 +140,135 @@ class NumerasiQuestCanvas(QWidget):
             Qt.AlignCenter,
             subtitle,
         )
-
+   
     def _draw_child_page(self, painter):
         data = self.quest_data
 
+        # Gambar template sebagai background halaman A4.
+        if self.template_image.isNull():
+            painter.setPen(self.TEXT)
+            painter.drawText(
+                QRectF(42, 100, 511, 40),
+                Qt.AlignCenter,
+                "Template Numerasi Quest tidak ditemukan.",
+            )
+            return
+
+        painter.drawPixmap(
+            QRectF(0, 0, 595, 842),
+            self.template_image,
+            QRectF(self.template_image.rect()),
+        )
+
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor("#FFF0B8"))
+        painter.drawRoundedRect(
+            QRectF(180, 116, 235, 37),
+            8,
+            8,
+        )
+
         title = str(
-            data.get("activity_title", "Petualangan Angka")
+            data.get("activity_title", "NUMERASI QUEST")
         ).upper()
 
-        self._draw_header(
-            painter,
+        painter.setPen(QColor("#172F5C"))
+
+        title_font = QFont("Arial", 19)
+        title_font.setBold(True)
+        painter.setFont(title_font)
+
+        painter.drawText(
+            QRectF(180, 116, 235, 37),
+            Qt.AlignCenter,
             title,
-            "Ayo temukan semua benda dalam daftar!",
         )
 
-        painter.setPen(self.TEXT)
-        painter.setFont(QFont("Arial", 9))
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor("#D9F0FF"))
+        painter.drawRoundedRect(
+            QRectF(123, 160, 349, 29),
+            14,
+            14,
+        )
+
+        banner_text = (
+            "Selesaikan setiap misi untuk menuntaskan petualangan!"
+        )
+
+        painter.setPen(QColor("#172F5C"))
+
+        banner_font = QFont("Arial", 9)
+        banner_font.setBold(True)
+        painter.setFont(banner_font)
 
         painter.drawText(
-            QRectF(42, 137, 240, 22),
-            Qt.AlignLeft | Qt.AlignVCenter,
-            f"Usia: {data.get('age', '-')}",
-        )
-
-        painter.drawText(
-            QRectF(300, 137, 253, 22),
-            Qt.AlignRight | Qt.AlignVCenter,
-            f"Tingkat: {data.get('difficulty', '-')}",
-        )
-
-        instruction = (
-            "Cari benda-benda berikut di sekitarmu. "
-            "Jika berhasil menemukannya, beri tanda centang!"
-        )
-
-        painter.drawText(
-            QRectF(42, 166, 511, 38),
-            Qt.AlignLeft | Qt.TextWordWrap,
-            instruction,
+            QRectF(130, 160, 335, 29),
+            Qt.AlignCenter,
+            banner_text,
         )
 
         objects = self._unique_objects(
             data.get("missions", [])
         )
 
-        columns = 2
-        rows = (len(objects) + columns - 1) // columns
+        # Area checklist: 4 kolom x maksimal 10 baris.
+        columns = 4
+        rows_per_column = 10
 
-        top_y = 225
-        bottom_y = 730
-        row_height = min(
-            29,
-            (bottom_y - top_y) / max(rows, 1),
-        )
+        top_y = 222
+        bottom_y = 735
 
-        column_width = 255
+        total_width = 500
+        column_gap = 7
+        column_width = (
+            total_width - (columns - 1) * column_gap
+        ) / columns
+
+        row_height = (
+            bottom_y - top_y
+        ) / rows_per_column
 
         for index, item in enumerate(objects):
-            column = index % columns
-            row = index // columns
+            column = index // rows_per_column
+            row = index % rows_per_column
 
-            x = 42 + column * column_width
+            if column >= columns:
+                break
+
+            x = (
+                43
+                + column * (column_width + column_gap)
+            )
+
             y = top_y + row * row_height
 
-            painter.setPen(QPen(self.BLUE, 1.5))
+            # Checkbox
+            painter.setPen(QPen(QColor("#2F6FED"), 1.5))
             painter.setBrush(Qt.NoBrush)
 
             painter.drawRoundedRect(
-                QRectF(x, y, 13, 13),
+                QRectF(x, y + 5, 11, 11),
                 2,
                 2,
             )
 
-            font_size = 9 if len(item) < 25 else 7.5
+            # Nama objek
+            painter.setPen(QColor("#344054"))
+
+            font_size = 8 if len(item) <= 17 else 7
             painter.setFont(QFont("Arial", font_size))
-            painter.setPen(self.TEXT)
 
             painter.drawText(
-                QRectF(x + 21, y - 3, column_width - 28, 22),
-                Qt.AlignLeft | Qt.AlignVCenter,
+                QRectF(
+                    x + 16,
+                    y,
+                    column_width - 19,
+                    34,
+                ),
+                Qt.AlignLeft | Qt.AlignVCenter | Qt.TextWordWrap,
                 item,
             )
-
-        painter.setPen(QPen(self.BORDER, 1))
-        painter.drawLine(42, 765, 553, 765)
-
-        painter.setPen(self.TEXT)
-        painter.setFont(QFont("Arial", 8))
-
-        painter.drawText(
-            QRectF(42, 773, 230, 22),
-            Qt.AlignLeft | Qt.AlignVCenter,
-            "NAMA: __________________________",
-        )
-
-        painter.drawText(
-            QRectF(300, 773, 253, 22),
-            Qt.AlignRight | Qt.AlignVCenter,
-            f"OBJEK DITEMUKAN: ____ / {len(objects)}",
-        )
 
     def _draw_parent_page(self, painter):
         data = self.quest_data

@@ -9947,6 +9947,1114 @@
       "source": "custom",
       "updated_at": "2026-12-08T09:39:23+00:00",
       "created_at": "2026-12-08T09:39:23+00:00"
+    },
+    {
+      "id": "d03fc6a3-db27-4b62-95d3-595a46b7e4e5",
+      "generation_group_id": "486b5fcf-4169-43f6-ab55-279ee7ca02b3",
+      "title": "Test Quest",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Test Quest",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Menantang",
+        "mission_count": 5,
+        "missions": [
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5",
+              "Angka 6",
+              "Angka 7",
+              "Angka 8",
+              "Angka 9",
+              "Angka 10",
+              "Angka 11",
+              "Angka 12",
+              "Angka 13",
+              "Angka 14",
+              "Angka 15"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 2,
+            "objects": [
+              "Angka 16",
+              "Angka 17",
+              "Angka 18",
+              "Angka 19",
+              "Angka 20",
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok",
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 3,
+            "objects": [
+              "Tas",
+              "Bantal",
+              "Sepatu",
+              "Sandal",
+              "Topi",
+              "Bola",
+              "Balok",
+              "Kubus",
+              "Mobil mainan",
+              "Boneka",
+              "Buku cerita",
+              "Kartu angka",
+              "Bunga",
+              "Daun",
+              "Ranting"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 4,
+            "objects": [
+              "Batu besar",
+              "Bintang",
+              "Lingkaran",
+              "Segitiga",
+              "Persegi",
+              "Persegi panjang",
+              "Kucing",
+              "Burung",
+              "Kupu-kupu",
+              "Semut",
+              "Ikan",
+              "Pohon",
+              "Angka 1",
+              "Angka 2",
+              "Angka 3"
+            ],
+            "parent_guide": "Berikan kesempatan kepada anak untuk memilih benda yang ingin dicari terlebih dahulu. Apresiasi setiap usaha yang dilakukan.",
+            "title": "Misi 4"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 5,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5",
+              "Angka 6",
+              "Angka 7",
+              "Angka 8",
+              "Angka 9",
+              "Angka 10",
+              "Angka 11",
+              "Angka 12",
+              "Angka 13",
+              "Angka 14",
+              "Angka 15"
+            ],
+            "parent_guide": "Setelah benda ditemukan, ajak anak menyebutkan nama benda tersebut dan menghitung jumlahnya jika memungkinkan.",
+            "title": "Misi 5"
+          }
+        ],
+        "number_max": 20,
+        "number_min": 1,
+        "object_count": 15,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Test Quest"
+      },
+      "fingerprint": "c57b3793b9686e6400610e36b8f2dbc3b75e9b9934a0e80eeb6ee324a757a064",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-11T09:59:22+00:00",
+      "created_at": "2026-12-11T09:59:22+00:00"
+    },
+    {
+      "id": "d063b228-c3e8-4118-8340-4f6e2bcba45a",
+      "generation_group_id": "ff6e4ac6-85b0-48b0-bbd6-5a81cb2a6211",
+      "title": "Test Quest Mudah",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Test Quest Mudah",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 2,
+            "objects": [
+              "Angka 3",
+              "Angka 4"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 3,
+            "objects": [
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Test Quest Mudah",
+        "total_object_count": 5
+      },
+      "fingerprint": "59ea6677dbe3772dc0e77d8bc7925d69dfd8c5de46078e7bd190e90ec18bf7b9",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-11T10:38:28+00:00",
+      "created_at": "2026-12-11T10:38:28+00:00"
+    },
+    {
+      "id": "b7db07be-a740-4a4f-859a-4ea776628dae",
+      "generation_group_id": "2718d526-134e-4310-8874-84fb9ff5c9bc",
+      "title": "Test Quest Mudah",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Test Quest Mudah",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Test Quest Mudah"
+      },
+      "fingerprint": "7921760c26cdfb8d92c969e0832fb4c7030ce41c7fa72d2047ceb52c778dd3bf",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-11T10:46:20+00:00",
+      "created_at": "2026-12-11T10:46:20+00:00"
+    },
+    {
+      "id": "acd6c9f7-4cc0-43a4-90a9-81eca4576c8d",
+      "generation_group_id": "4f3de880-dc17-44c7-b0dc-014718f23e54",
+      "title": "Test Quest Mudah",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Test Quest Mudah",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Sedang",
+        "mission_count": 4,
+        "missions": [
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5",
+              "Angka 6",
+              "Angka 7"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok",
+              "Garpu",
+              "Gelas"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 3,
+            "objects": [
+              "Piring",
+              "Botol minum",
+              "Kotak pensil",
+              "Tas",
+              "Bantal",
+              "Sepatu",
+              "Sandal"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 4,
+            "objects": [
+              "Topi",
+              "Bola",
+              "Balok",
+              "Kubus",
+              "Mobil mainan",
+              "Boneka",
+              "Buku cerita"
+            ],
+            "parent_guide": "Berikan kesempatan kepada anak untuk memilih benda yang ingin dicari terlebih dahulu. Apresiasi setiap usaha yang dilakukan.",
+            "title": "Misi 4"
+          }
+        ],
+        "number_max": 7,
+        "number_min": 1,
+        "object_count": 7,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Test Quest Mudah"
+      },
+      "fingerprint": "d1b921af7eb2c073581ca3a870f27803745a7f9937d59df9a55bd72b1e4ac980",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-11T10:48:44+00:00",
+      "created_at": "2026-12-11T10:48:44+00:00"
+    },
+    {
+      "id": "9bac0a40-49eb-4a55-aeee-1e357f9433d8",
+      "generation_group_id": "94b302e3-d858-4a09-8cc4-29c32cbd34c4",
+      "title": "Quest Weekend",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Quest Weekend",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Temukan objek yang ada di dalam daftar. Centang kotak setiap kali kamu berhasil menemukannya.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Quest Weekend"
+      },
+      "fingerprint": "3ea1986b571de927dcd1c55654db06b61b6565538868815d37bcb953e58d32a3",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T05:46:03+00:00",
+      "created_at": "2026-12-14T05:46:03+00:00"
+    },
+    {
+      "id": "63503a36-844b-4186-a713-4191f303f709",
+      "generation_group_id": "d8d41e40-019a-4c72-9231-cd93ce12af13",
+      "title": "Test Pages Quest",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Test Pages Quest",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Test Pages Quest"
+      },
+      "fingerprint": "037c95da8b8acd07bec52443f3d6784309ae8b00351808c4fdb5774efca70c19",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T11:23:27+00:00",
+      "created_at": "2026-12-14T11:23:27+00:00"
+    },
+    {
+      "id": "0ada3b76-3616-4c1d-9cba-6a956e0670eb",
+      "generation_group_id": "6b3b0aa0-cc9e-42ad-bee5-cac6348261cc",
+      "title": "Quest",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Quest",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Quest"
+      },
+      "fingerprint": "1e9564c459f77340cc88861e1fe2da0e706e81788df9ed7c0c2e9fb30eb4f676",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T12:00:28+00:00",
+      "created_at": "2026-12-14T12:00:28+00:00"
+    },
+    {
+      "id": "414f0919-8ea6-4554-82c6-7954af6bc1f7",
+      "generation_group_id": "3c46a06c-0590-4292-b38f-86a1e3ab1e6d",
+      "title": "Quest",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Quest",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Quest"
+      },
+      "fingerprint": "1e9564c459f77340cc88861e1fe2da0e706e81788df9ed7c0c2e9fb30eb4f676",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T12:01:48+00:00",
+      "created_at": "2026-12-14T12:01:48+00:00"
+    },
+    {
+      "id": "b2d9de20-c57c-4adc-bfd4-37f4802d262f",
+      "generation_group_id": "114f3658-781e-45aa-849f-4e598f6c96b8",
+      "title": "Q",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Q",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Q"
+      },
+      "fingerprint": "1378012466239b8de4c7f9eda49395f430abcad072f54a06de2325dbbde2e9f2",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T12:04:15+00:00",
+      "created_at": "2026-12-14T12:04:15+00:00"
+    },
+    {
+      "id": "9bb5376b-ae6c-4a8a-9594-3ced0ca9ec62",
+      "generation_group_id": "8091833c-3e56-470a-aad2-93ef145fc958",
+      "title": "Q",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Q",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Q"
+      },
+      "fingerprint": "1378012466239b8de4c7f9eda49395f430abcad072f54a06de2325dbbde2e9f2",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T12:04:51+00:00",
+      "created_at": "2026-12-14T12:04:51+00:00"
+    },
+    {
+      "id": "c79183f8-1706-47a1-82f6-28cf40cd4e56",
+      "generation_group_id": "a6134632-3d6e-4946-80ba-7071a8fa3503",
+      "title": "Q",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Q",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Q"
+      },
+      "fingerprint": "1378012466239b8de4c7f9eda49395f430abcad072f54a06de2325dbbde2e9f2",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T12:05:18+00:00",
+      "created_at": "2026-12-14T12:05:18+00:00"
+    },
+    {
+      "id": "1b1a00ac-07ab-470f-9c90-2cf08d4e31eb",
+      "generation_group_id": "87dfb6cd-2a01-462b-a682-59303cbfb4fd",
+      "title": "Q",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Q",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Q"
+      },
+      "fingerprint": "1378012466239b8de4c7f9eda49395f430abcad072f54a06de2325dbbde2e9f2",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T12:16:08+00:00",
+      "created_at": "2026-12-14T12:16:08+00:00"
+    },
+    {
+      "id": "c5a21332-2eec-419b-8860-c64c265394ca",
+      "generation_group_id": "280972d9-bb0c-4ef9-9d90-23b29cbc9321",
+      "title": "Q",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Q",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Q"
+      },
+      "fingerprint": "1378012466239b8de4c7f9eda49395f430abcad072f54a06de2325dbbde2e9f2",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T12:19:05+00:00",
+      "created_at": "2026-12-14T12:19:05+00:00"
+    },
+    {
+      "id": "00944698-9109-4d8c-ba52-a9ae16127a3b",
+      "generation_group_id": "1f27a472-439e-47c3-9d61-cd86cabaaabb",
+      "title": "Q",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Q",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Q"
+      },
+      "fingerprint": "1378012466239b8de4c7f9eda49395f430abcad072f54a06de2325dbbde2e9f2",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T12:19:53+00:00",
+      "created_at": "2026-12-14T12:19:53+00:00"
+    },
+    {
+      "id": "5f86a04c-e2de-4f3d-ae5a-a26504ce4e7e",
+      "generation_group_id": "093af8bc-4715-4b5c-b321-3bbd564163b8",
+      "title": "Q",
+      "category": "Numerasi",
+      "activity_type": "Quest",
+      "age": "5 Tahun",
+      "payload": {
+        "activity_title": "Q",
+        "activity_type": "Quest",
+        "age": "5 Tahun",
+        "category": "Numerasi",
+        "difficulty": "Mudah",
+        "mission_count": 3,
+        "missions": [
+          {
+            "instruction": "Yuk, amati benda-benda di sekitarmu. Temukan benda yang sesuai dengan daftar!",
+            "mission_number": 1,
+            "objects": [
+              "Angka 1",
+              "Angka 2",
+              "Angka 3",
+              "Angka 4",
+              "Angka 5"
+            ],
+            "parent_guide": "Ajak anak mengamati lingkungan sekitar. Bacakan nama benda yang harus ditemukan, lalu biarkan anak mencoba mencarinya sendiri.",
+            "title": "Misi 1"
+          },
+          {
+            "instruction": "Sekarang, lanjutkan pencarianmu! Cari benda berikutnya yang ada dalam daftar.",
+            "mission_number": 2,
+            "objects": [
+              "Buku",
+              "Pensil",
+              "Penghapus",
+              "Penggaris",
+              "Sendok"
+            ],
+            "parent_guide": "Minta anak memperhatikan bentuk dan warna benda. Berikan satu petunjuk sederhana jika anak belum berhasil menemukannya.",
+            "title": "Misi 2"
+          },
+          {
+            "instruction": "Ayo, temukan benda-benda yang masih tersisa. Periksa daftar agar tidak ada yang terlewat.",
+            "mission_number": 3,
+            "objects": [
+              "Garpu",
+              "Gelas",
+              "Piring",
+              "Botol minum",
+              "Kotak pensil"
+            ],
+            "parent_guide": "Ajak anak mencari benda di area yang berbeda. Dampingi pergerakannya dan pastikan benda yang dicari aman dijangkau.",
+            "title": "Misi 3"
+          }
+        ],
+        "number_max": 5,
+        "number_min": 1,
+        "object_count": 5,
+        "quest_subtype": "numerasi.quest.hunting_number",
+        "quest_type": "Misi Berburu Angka",
+        "title": "Q"
+      },
+      "fingerprint": "1378012466239b8de4c7f9eda49395f430abcad072f54a06de2325dbbde2e9f2",
+      "status": "active",
+      "source": "custom",
+      "updated_at": "2026-12-14T13:02:56+00:00",
+      "created_at": "2026-12-14T13:02:56+00:00"
     }
   ]
 }

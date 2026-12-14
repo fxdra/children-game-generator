@@ -5,6 +5,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
+from reportlab.lib.utils import ImageReader
 
 
 class NumerasiQuestPDFService:
@@ -171,147 +172,174 @@ class NumerasiQuestPDFService:
             height - 39 * mm,
             subtitle,
         )
-
+   
     @classmethod
     def _draw_child_page(cls, pdf, quest_data, objects):
         width, height = cls.PAGE_WIDTH, cls.PAGE_HEIGHT
-        margin = cls.MARGIN
 
-        title = quest_data.get(
-            "activity_title", "Petualangan Angka"
+        # ==========================================
+        # LOAD TEMPLATE
+        # ==========================================
+        project_root = Path(__file__).resolve().parents[2]
+
+        template_path = (
+            project_root
+            / "templates"
+            / "quest"
+            / "numerasi_quest_template.png"
         )
 
-        cls._draw_header(
-            pdf,
-            str(title).upper(),
-            "Ayo temukan semua benda dalam daftar!",
+        if not template_path.exists():
+            raise FileNotFoundError(
+                f"Template Numerasi Quest tidak ditemukan: {template_path}"
+            )
+
+        template = ImageReader(str(template_path))
+
+        # Background template memenuhi halaman A4.
+        pdf.drawImage(
+            template,
+            0,
+            0,
+            width=width,
+            height=height,
+            preserveAspectRatio=False,
+            mask="auto",
         )
 
-        age = quest_data.get("age", "-")
-        difficulty = quest_data.get("difficulty", "-")
+        # ==========================================
+        # JUDUL AKTIVITAS
+        # ==========================================
+        title = str(
+            quest_data.get("activity_title", "NUMERASI QUEST")
+        ).upper()
 
-        pdf.setFillColor(cls.TEXT)
-        pdf.setFont("Helvetica", 9)
-        pdf.drawString(
-            margin,
-            height - 60 * mm,
-            f"Usia: {age}",
-        )
-        pdf.drawRightString(
-            width - margin,
-            height - 60 * mm,
-            f"Tingkat: {difficulty}",
-        )
-
-        instruction = (
-            "Cari benda-benda berikut di sekitarmu. "
-            "Jika berhasil menemukannya, beri tanda centang!"
+        # Tutup tulisan LABIRIN pada template.
+        pdf.setFillColor(colors.HexColor("#FFF0B8"))
+        pdf.roundRect(
+            180,
+            height - 153,
+            235,
+            37,
+            8,
+            fill=1,
+            stroke=0,
         )
 
-        cls._draw_wrapped(
-            pdf,
-            instruction,
-            margin,
-            height - 72 * mm,
-            width - 2 * margin,
-            font_size=9,
-            leading=13,
-            color=cls.TEXT,
+        pdf.setFillColor(colors.HexColor("#172F5C"))
+        pdf.setFont("Helvetica-Bold", 19)
+
+        pdf.drawCentredString(
+            width / 2,
+            height - 140,
+            title,
         )
 
-        top_y = height - 91 * mm
-        bottom_y = 45 * mm
-
-        columns = 2
-        rows = (len(objects) + columns - 1) // columns
-        row_height = min(
-            23 * mm,
-            (top_y - bottom_y) / max(rows, 1),
+        # ==========================================
+        # BANNER INSTRUKSI UMUM
+        # ==========================================
+        pdf.setFillColor(colors.HexColor("#D9F0FF"))
+        pdf.roundRect(
+            123,
+            height - 189,
+            349,
+            29,
+            14,
+            fill=1,
+            stroke=0,
         )
 
-        column_width = (width - 2 * margin) / columns
+        banner_text = (
+            "Selesaikan setiap misi untuk menuntaskan petualangan!"
+        )
+
+        pdf.setFillColor(colors.HexColor("#172F5C"))
+        pdf.setFont("Helvetica-Bold", 9)
+
+        pdf.drawCentredString(
+            width / 2,
+            height - 179,
+            banner_text,
+        )
+
+        # ==========================================
+        # CHECKLIST GABUNGAN SELURUH MISI
+        # ==========================================
+        columns = 4
+        rows_per_column = 10
+
+        top_y = 222
+        bottom_y = 735
+
+        total_width = 500
+        column_gap = 7
+
+        column_width = (
+            total_width - (columns - 1) * column_gap
+        ) / columns
+
+        row_height = (
+            bottom_y - top_y
+        ) / rows_per_column
 
         for index, item in enumerate(objects):
-            column = index % columns
-            row = index // columns
+            column = index // rows_per_column
+            row = index % rows_per_column
 
-            x = margin + column * column_width
-            y = top_y - row * row_height
+            if column >= columns:
+                break
+
+            x = (
+                43
+                + column * (column_width + column_gap)
+            )
+
+            y = top_y + row * row_height
+
+            # Checkbox
+            checkbox_size = 11
+
+            checkbox_x = x
+            checkbox_y = height - (y + 16)
 
             pdf.setStrokeColor(cls.BLUE)
             pdf.setLineWidth(1.2)
+
             pdf.roundRect(
-                x,
-                y - 4 * mm,
-                5 * mm,
-                5 * mm,
-                0.8 * mm,
+                checkbox_x,
+                checkbox_y,
+                checkbox_size,
+                checkbox_size,
+                2,
                 fill=0,
                 stroke=1,
             )
 
-            pdf.setFillColor(cls.TEXT)
-            pdf.setFont("Helvetica", 9)
+            # Nama objek
+            font_size = 8 if len(item) <= 17 else 7
 
-            max_text_width = column_width - 13 * mm
+            pdf.setFillColor(cls.TEXT)
+            pdf.setFont("Helvetica", font_size)
+
+            max_text_width = column_width - 19
+
             lines = cls._wrap_text(
                 pdf,
                 item,
                 max_text_width,
                 "Helvetica",
-                9,
+                font_size,
             )
 
-            # Sejajarkan titik tengah visual teks dengan checkbox.
-            ascent, descent = pdfmetrics.getAscentDescent(
-                "Helvetica", 9
-            )
-
-            checkbox_center_y = y - (1.5 * mm)
-            text_center_offset = (ascent + descent) / 2
-
-            text_baseline_y = (
-                checkbox_center_y - text_center_offset
-            )
+            text_x = x + 16
+            text_y = height - (y + 23)
 
             for line_index, line in enumerate(lines[:2]):
                 pdf.drawString(
-                    x + 9 * mm,
-                    text_baseline_y - line_index * 4 * mm,
+                    text_x,
+                    text_y - line_index * 9,
                     line,
                 )
-
-        # Footer
-        footer_y = 25 * mm
-
-        pdf.setStrokeColor(cls.BORDER)
-        pdf.line(
-            margin,
-            footer_y + 8 * mm,
-            width - margin,
-            footer_y + 8 * mm,
-        )
-
-        pdf.setFillColor(cls.TEXT)
-        pdf.setFont("Helvetica-Bold", 9)
-        pdf.drawString(
-            margin,
-            footer_y,
-            "NAMA:",
-        )
-
-        pdf.line(
-            margin + 15 * mm,
-            footer_y - 1,
-            width * 0.52,
-            footer_y - 1,
-        )
-
-        pdf.drawRightString(
-            width - margin,
-            footer_y,
-            f"OBJEK DITEMUKAN: ____ / {len(objects)}",
-        )
 
     @classmethod
     def _draw_parent_page(cls, pdf, quest_data):
